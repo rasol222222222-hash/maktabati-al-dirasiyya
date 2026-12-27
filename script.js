@@ -188,7 +188,7 @@ function gradeLabel() {
 function updateGrades() {
   const grades = gradeSets[stageSelect.value];
   gradeSelect.innerHTML = grades.map((grade) => `<option value="${grade}">${grade}</option>`).join("");
-  branchField.hidden = true;
+  branchField.hidden = !stageSelect.value.startsWith("إعدادية");
   renderShelf();
 }
 
@@ -224,6 +224,7 @@ const tabLabels = {
   monthly: "الأسئلة الشهرية",
   midyear: "أسئلة نصف السنة",
   ministerial: "الأسئلة الوزارية",
+  "teacher-notes": "ملازم المدرسين",
   quiz: "اختبر نفسك"
 };
 
@@ -449,8 +450,176 @@ const quizSets = {
 let quizIndex = 0;
 let quizAnswers = [];
 
+const teacherNotesStorageKey = "teacher-notes-v1";
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function getTeacherNotesKey(subject) {
+  const branch = stageSelect.value.startsWith("إعدادية")
+    ? branchSelect.value
+    : "";
+  return [stageSelect.value, gradeSelect.value, branch, subject.title].filter(Boolean).join("|");
+}
+
+function getTeacherNotes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(teacherNotesStorageKey) || "{}");
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveTeacherNotes(notes) {
+  localStorage.setItem(teacherNotesStorageKey, JSON.stringify(notes));
+}
+
+function getAcademicYear() {
+  const now = new Date();
+  const startYear = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
+  return `${startYear}-${startYear + 1}`;
+}
+
+function renderTeacherNotes() {
+  const notes = getTeacherNotes();
+  const key = getTeacherNotesKey(activeSubject);
+  const entry = notes[key] || {};
+  const isAvailable = entry.status === "available" && (entry.url || entry.localFile);
+  const fileUrl = entry.localFile || entry.url;
+
+  tabContent.innerHTML = `
+    <div class="teacher-notes">
+      <div class="teacher-card">
+        <div class="teacher-card-head">
+          <div>
+            <p class="eyebrow">${gradeLabel()}</p>
+            <h3>${escapeHtml(activeSubject.title)}</h3>
+          </div>
+          <span class="availability ${isAvailable ? "available" : "soon"}">${isAvailable ? "متوفر" : "قريباً"}</span>
+        </div>
+        <div class="teacher-card-details">
+          <div>
+            <span>المعلّم</span>
+            <strong>${escapeHtml(entry.teacher || "مرشح / معتمد لاحقاً")}</strong>
+            <small>${entry.teacher ? "مرشح/مقترح" : "بانتظار إسناد ملف PDF"}</small>
+          </div>
+          <div>
+            <span>السنة الدراسية</span>
+            <strong>${getAcademicYear()}</strong>
+          </div>
+        </div>
+        ${isAvailable && fileUrl ? `
+          <a class="teacher-file-link" href="${escapeHtml(fileUrl)}" ${entry.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>فتح ملازم المادة</a>
+        ` : ""}
+        <details class="teacher-admin">
+          <summary>إدارة ملازم هذه المادة</summary>
+          <form class="teacher-admin-form" id="teacherNotesForm">
+            <label>
+              اسم المعلّم
+              <input type="text" name="teacher" maxlength="100" value="${escapeHtml(entry.teacher || "")}" placeholder="اسم المدرس المقترح" />
+            </label>
+            <label>
+              رابط PDF الموثوق
+              <input type="url" name="url" value="${escapeHtml(entry.url || "")}" placeholder="https://example.com/file.pdf" />
+            </label>
+            <label>
+              ملف PDF محلي
+              <input type="file" name="file" accept="application/pdf,.pdf" />
+            </label>
+            <label class="teacher-status">
+              حالة التوفر
+              <select name="status">
+                <option value="soon" ${entry.status !== "available" ? "selected" : ""}>قريباً</option>
+                <option value="available" ${entry.status === "available" ? "selected" : ""}>متوفر</option>
+              </select>
+            </label>
+            <p class="copyright-note">نحترم حقوق النشر: يُضاف المحتوى فقط إذا كان متاحاً للمشاركة أو للمدرس/الجهة المخولة بنشره.</p>
+            <div class="teacher-admin-actions">
+              <button type="submit" class="teacher-save">حفظ</button>
+              ${entry.url || entry.localFile || entry.teacher ? '<button type="button" class="teacher-remove" id="removeTeacherNote">حذف بيانات المادة</button>' : ""}
+            </div>
+          </form>
+        </details>
+      </div>
+    </div>
+  `;
+
+  const form = tabContent.querySelector("#teacherNotesForm");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const teacher = String(formData.get("teacher") || "").trim();
+    const url = String(formData.get("url") || "").trim();
+    const status = String(formData.get("status") || "soon");
+    const file = formData.get("file");
+
+    if (url && !/^https?:\/\//i.test(url)) {
+      window.alert("أدخل رابطاً يبدأ بـ http:// أو https://.");
+      return;
+    }
+
+    let localFile = entry.localFile || "";
+    if (file && file.size > 0) {
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        window.alert("يرجى اختيار ملف PDF فقط.");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        window.alert("حجم الملف المحلي أكبر من حد التخزين الآمن 2 ميجابايت.");
+        return;
+      }
+      localFile = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف."));
+        reader.readAsDataURL(file);
+      }).catch(() => "");
+      if (!localFile) {
+        window.alert("تعذر حفظ ملف PDF المحلي.");
+        return;
+      }
+    }
+
+    if (status === "available" && !url && !localFile) {
+      window.alert("لتحديد حالة «متوفر»، أضف رابط PDF أو ملفاً محلياً.");
+      return;
+    }
+
+    const next = getTeacherNotes();
+    next[key] = { teacher, url, localFile, status };
+    try {
+      saveTeacherNotes(next);
+    } catch {
+      window.alert("تعذر حفظ الملف المحلي؛ استخدم رابط PDF أو ملفاً أصغر.");
+      return;
+    }
+    renderTeacherNotes();
+  });
+
+  const removeButton = tabContent.querySelector("#removeTeacherNote");
+  if (removeButton) {
+    removeButton.addEventListener("click", () => {
+      if (!window.confirm("هل تريد حذف بيانات وملازم هذه المادة؟")) return;
+      const next = getTeacherNotes();
+      delete next[key];
+      saveTeacherNotes(next);
+      renderTeacherNotes();
+    });
+  }
+}
+
 function renderTab() {
   if (!activeSubject) return;
+  if (activeTab === "teacher-notes") {
+    renderTeacherNotes();
+    return;
+  }
   if (activeTab === "quiz") {
     startQuiz();
     return;
