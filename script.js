@@ -48,6 +48,20 @@ const progressStorageKey = "study-progress-v1";
 
 let activeSubject = null;
 let activeTab = "ملخصات";
+let libraryCatalog = null;
+
+async function loadLibraryCatalog() {
+  if (libraryCatalog) return libraryCatalog;
+  try {
+    const response = await fetch("./library-content/catalog.json");
+    if (!response.ok) throw new Error("تعذر تحميل فهرس المكتبة.");
+    const data = await response.json();
+    libraryCatalog = data && Array.isArray(data.items) ? data : { items: [] };
+  } catch {
+    libraryCatalog = { items: [] };
+  }
+  return libraryCatalog;
+}
 
 function getLocalDateKey(date = new Date()) {
   const year = date.getFullYear();
@@ -200,9 +214,6 @@ function subjectMatches(subject) {
 
 function renderShelf() {
   let catalog = curriculum[stageSelect.value];
-  if (stageSelect.value.startsWith("إعدادية") && gradeSelect.value === "السادس") {
-    catalog = catalog.filter((title) => title !== "الحاسوب" && title !== "علم الاجتماع");
-  }
   const visible = catalog.map((title) => subjects.find((subject) => subject.title === title)).filter(Boolean)
     .filter(subjectMatches);
 
@@ -220,6 +231,7 @@ function renderShelf() {
 }
 
 const tabLabels = {
+  الكتب: "بطاقات الكتب والفهرس",
   ملخصات: "ملخصات المادة",
   monthly: "الأسئلة الشهرية",
   midyear: "أسئلة نصف السنة",
@@ -662,6 +674,116 @@ function getTrainingQuestions(subject, tab) {
   }));
 }
 
+function getLibraryEntry(subject) {
+  const catalog = libraryCatalog && Array.isArray(libraryCatalog.items) ? libraryCatalog.items : [];
+  const branch = stageSelect.value.startsWith("إعدادية") ? (stageSelect.value.includes("علمي") ? "علمي" : "أدبي") : null;
+  return catalog.find((item) =>
+    item.stage === stageSelect.value &&
+    item.grade === gradeSelect.value &&
+    item.subject === subject.title &&
+    (branch ? item.branch === branch : !item.branch)
+  );
+}
+
+async function renderLibraryTab() {
+  await loadLibraryCatalog();
+  const entry = getLibraryEntry(activeSubject);
+  const tab = activeTab === "الكتب" ? "books" : activeTab === "ملخصات" ? "ملخصات" : activeTab;
+  const markdownPath = entry && entry.tabs ? entry.tabs[tab] : "";
+  const fileUrl = markdownPath ? `./${markdownPath}` : "";
+  const assignedKey = getTrainingResourceKey(activeSubject, activeTab);
+  const assignedEntry = getTrainingResources()[assignedKey] || {};
+  const assignedFileUrl = assignedEntry.localFile || assignedEntry.url;
+  const label = tabLabels[activeTab];
+
+  tabContent.innerHTML = `
+    <div class="training-resource">
+      <div class="training-disclaimer">
+        <strong>${escapeHtml(label)}</strong>
+        <span>${entry ? "مربوطة تلقائياً بملف المكتبة الخاص بهذه المرحلة والصف والمادة." : "لم يُوجد ملف مكتبة مطابق بعد؛ يمكن إسناد مصدر يدويًا أدناه."}</span>
+      </div>
+      ${fileUrl ? `
+        <a class="teacher-file-link training-file" href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener noreferrer">
+          فتح ملف ${activeTab === "الكتب" ? "بطاقة الكتاب والفهرس" : "المراجعة المركزة"}
+        </a>
+      ` : ""}
+      ${assignedFileUrl ? `
+        <a class="teacher-file-link training-file" href="${escapeHtml(assignedFileUrl)}" ${assignedEntry.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>
+          فتح المصدر أو ملف PDF المسند
+        </a>
+      ` : ""}
+      ${entry ? `
+        <div class="training-summary">
+          <article><span>1</span><p><strong>المرحلة والصف:</strong> ${escapeHtml(entry.stage)} — الصف ${escapeHtml(entry.grade)}${entry.branch ? ` — الفرع ${escapeHtml(entry.branch)}` : ""}</p></article>
+          <article><span>2</span><p><strong>المطابقة:</strong> ${escapeHtml(entry.curriculumMatchNotice)}</p></article>
+          <article><span>3</span><p><strong>الملفات:</strong> بطاقة مرجعية وملزمة مراجعة في مجلد library-content.</p></article>
+        </div>
+      ` : ""}
+      <details class="teacher-admin training-admin">
+        <summary>إسناد رابط أو ملف PDF لهذه المادة والتبويب</summary>
+        <form class="teacher-admin-form" id="trainingResourceForm">
+          <label>رابط PDF الموثوق<input type="url" name="url" placeholder="https://example.com/file.pdf" /></label>
+          <label>ملف PDF محلي<input type="file" name="file" accept="application/pdf,.pdf" /></label>
+          <p class="copyright-note">نحترم حقوق النشر: يُسنَد المحتوى فقط إذا كان متاحاً للمشاركة أو للجهة المخولة بنشره.</p>
+          <div class="teacher-admin-actions"><button type="submit" class="teacher-save">حفظ الإسناد</button></div>
+        </form>
+      </details>
+    </div>
+  `;
+  const key = getTrainingResourceKey(activeSubject, activeTab);
+  const resources = getTrainingResources();
+  const assigned = resources[key] || {};
+  if (assigned.url) {
+    const urlInput = tabContent.querySelector('input[name="url"]');
+    if (urlInput) urlInput.value = assigned.url;
+  }
+  const form = tabContent.querySelector("#trainingResourceForm");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const url = String(formData.get("url") || "").trim();
+    const file = formData.get("file");
+    if (url && !/^https?:\/\//i.test(url)) {
+      window.alert("أدخل رابطاً يبدأ بـ http:// أو https://.");
+      return;
+    }
+    let localFile = assigned.localFile || "";
+    if (file && file.size > 0) {
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        window.alert("يرجى اختيار ملف PDF فقط.");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        window.alert("حجم الملف المحلي أكبر من حد التخزين الآمن 2 ميجابايت.");
+        return;
+      }
+      localFile = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف."));
+        reader.readAsDataURL(file);
+      }).catch(() => "");
+      if (!localFile) {
+        window.alert("تعذر حفظ ملف PDF المحلي.");
+        return;
+      }
+    }
+    if (!url && !localFile) {
+      window.alert("أضف رابطاً أو ملف PDF لإسناد هذا المصدر.");
+      return;
+    }
+    const next = getTrainingResources();
+    next[key] = { url, localFile };
+    try {
+      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
+    } catch {
+      window.alert("تعذر حفظ الملف المحلي؛ استخدم رابط PDF أو ملفاً أصغر.");
+      return;
+    }
+    renderLibraryTab();
+  });
+}
+
 function renderTrainingResource() {
   const key = getTrainingResourceKey(activeSubject, activeTab);
   const resources = getTrainingResources();
@@ -786,6 +908,10 @@ function renderTab() {
   }
   if (activeTab === "quiz") {
     startQuiz();
+    return;
+  }
+  if (["الكتب", "ملخصات", "monthly", "midyear", "ministerial"].includes(activeTab)) {
+    renderLibraryTab();
     return;
   }
   renderTrainingResource();
@@ -934,8 +1060,8 @@ function openSubject(index) {
   dialogTitle.textContent = activeSubject.title;
   dialogCategory.textContent = `${gradeLabel()} • ${activeSubject.category}`;
   activeTab = "ملخصات";
-  document.querySelectorAll(".subject-tab").forEach((tab, tabIndex) => {
-    tab.classList.toggle("active", tabIndex === 0);
+  document.querySelectorAll(".subject-tab").forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.tab === "ملخصات");
   });
   renderTab();
   subjectDialog.showModal();
