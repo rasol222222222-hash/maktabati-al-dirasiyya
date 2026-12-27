@@ -50,6 +50,7 @@ let activeSubject = null;
 let activeTab = "ملخصات";
 let libraryCatalog = null;
 let quizInProgress = false;
+let selectedQuizChapters = ["all"];
 
 async function loadLibraryCatalog() {
   if (libraryCatalog) return libraryCatalog;
@@ -786,7 +787,10 @@ async function renderLibraryTab() {
 }
 
 function renderAIAssistant() {
-  const context = `${gradeLabel()} — ${stageSelect.value.startsWith("إعدادية") ? `الفرع ${stageSelect.value.replace("إعدادية ", "")}` : "المادة المشتركة"} — ${activeSubject.title}`;
+  const chapterLabel = selectedQuizChapters.includes("all")
+    ? "جميع الفصول المختبرة"
+    : selectedQuizChapters.map((chapter) => `الفصل ${chapter}`).join("، ");
+  const context = `${gradeLabel()} — ${stageSelect.value.startsWith("إعدادية") ? `الفرع ${stageSelect.value.replace("إعدادية ", "")}` : "المادة المشتركة"} — ${activeSubject.title} — ${chapterLabel}`;
   tabContent.innerHTML = `
     <div class="ai-assistant">
       <div class="ai-context">
@@ -821,6 +825,9 @@ function renderAIAssistant() {
 async function getAssistantReply(question) {
   await loadLibraryCatalog();
   const entry = getLibraryEntry(activeSubject);
+  const chapterLabel = selectedQuizChapters.includes("all")
+    ? "جميع الفصول"
+    : selectedQuizChapters.map((chapter) => `الفصل ${chapter}`).join("، ");
   let linkedContent = "";
   if (entry && entry.reviewPath) {
     try {
@@ -833,7 +840,7 @@ async function getAssistantReply(question) {
 
   const normalized = question.toLowerCase();
   const subject = activeSubject.title;
-  const contextLine = `${gradeLabel()} — مادة ${subject}`;
+  const contextLine = `${gradeLabel()} — مادة ${subject} — ${chapterLabel}`;
   if (/(تعريف|ما معنى|مفهوم)/.test(normalized)) {
     return `${contextLine}: ابدأ بتحديد مصطلح واحد، اكتب التعريف المعتمد من الكتاب المقرر، ثم مثله بمثال بسيط. ${linkedContent ? "تعيد الملزمة المرتبطة تذكيرك بكتابة التعريف ومثال واحد لكل مفهوم أساسي." : "استخدم بطاقة المادة للمفاهيم المطلوبة."}`;
   }
@@ -987,7 +994,7 @@ function renderTab() {
     return;
   }
   if (activeTab === "quiz") {
-    startQuiz();
+    renderQuizSelection();
     return;
   }
   if (["الكتب", "ملخصات", "monthly", "midyear", "ministerial"].includes(activeTab)) {
@@ -999,43 +1006,88 @@ function renderTab() {
 
 function getQuizQuestions() {
   const subject = activeSubject.title;
-  const bank = quizSets[subject] ? [...quizSets[subject]] : [];
-  const templates = [
-    ["ما أفضل تعريف للمفهوم الرئيس في " + subject + "؟", ["فكرة أساسية ذات تطبيق وتوضيح", "اسم بلا معنى", "إجابة عشوائية", "معلومة لا ترتبط بالمادة"], 0],
-    ["ما الغرض من دراسة " + subject + "؟", ["فهم المعرفة وتطبيقها", "الحفظ بدون فهم", "تجنب التفكير", "تكرار الخطأ"], 0],
-    ["كيف تثبت صحة استنتاجك في " + subject + "؟", ["بالدليل والمرجع المعتمد", "بالحدس فقط", "بتغيير السؤال", "بدون تحقق"], 0],
-    ["عند حل سؤال في " + subject + "، الخطوة الأولى هي:", ["قراءة المعطيات وتحديد المطلوب", "كتابة الإجابة مباشرة", "تخمين القانون", "تجاوز النص"], 0],
-    ["أي سؤال يختبر فهم مادة " + subject + "؟", ["ما العلاقة بين المفهومين؟", "ما اسم اللاعب؟", "ما لون السماء؟", "كم ساعة باليوم؟"], 0],
-    ["المصطلح العلمي في " + subject + " يحتاج إلى:", ["تعريف وشروط استخدام وأمثلة", "اسم فقط", "تخمين عشوائي", "إخفاء المعنى"], 0],
-    ["كيف ترتبط الخطوات في مسألة " + subject + "؟", ["بترتيب منطقي قابل للتحقق", "بترتيب عشوائي", "بدون علاقة", "بتعديل المعطيات"], 0],
-    ["أفضل طريقة لمراجعة فصل " + subject + " هي:", ["تلخيص المفاهيم وحل تمارين", "قراءة سريعة بلا تطبيق", "حفظ الإجابات فقط", "تجنب الفصول الصعبة"], 0],
-    ["إذا اختلفت الإجابة عن النتيجة المتوقعة، فافعل:", ["راجع المعطيات والخطوات والوحدة", "كرر النتيجة نفسها بلا فحص", "احذف السؤال", "تغير القاعدة عشوائياً"], 0],
-    ["ما أهمية الأمثلة في " + subject + "؟", ["توضيح تطبيق الفكرة", "إطالة النص فقط", "إخفاء القاعدة", "استبدال الكتاب"], 0],
-    ["التعريف الجيد لمفهوم في " + subject + " يكون:", ["دقيقاً موجزاً مرتبطاً بالسياق", "غامضاً بلا دليل", "قائمة أسماء", "رأيًا بلا معنى"], 0],
-    ["قبل الإجابة النهائية في " + subject + "، يجب:", ["مراجعة الدليل والوحدة والصياغة", "تغيير المطلوب", "إهمال الخطوات", "نسخ الجواب"], 0],
-    ["ما مصدر مطابقة معلومات " + subject + "؟", ["الكتاب المقرر المعتمد للصف", "موقع غير موثق", "إجابة عشوائية", "أحد غير مختص"], 0],
-    ["المقارنة الناجحة في " + subject + " تتطلب:", ["وجه تشابه ووجه اختلاف ودليل", "ذكر اسمين فقط", "تخميناً", "تجاهل المعنى"], 0],
-    ["التلخيص الجيد لمادة " + subject + " يشمل:", ["الأفكار الرئيسة والمفاهيم", "كل كلمة بلا ترابط", "أمثلة بلا نتائج", "المحتوى غير المرتبط"], 0],
-    ["عند قراءة نص في " + subject + "، حدد:", ["الفكرة الرئيسة والكلمات المفتاحية", "شكل الخط فقط", "عدد الصفحات بلا قراءة", "اسم الناشر فقط"], 0],
-    ["القاعدة المستخدمة في حل سؤال يجب أن:", ["تنطبق على المعطيات والشروط", "تُستخدم دائماً بلا شروط", "تتعارض مع المعطيات", "تتجاهل الوحدات"], 0],
-    ["ما الهدف من التخطيط لحل سؤال " + subject + "؟", ["تقليل الأخطاء وترتيب الخطوات", "إطالة الوقت بلا فائدة", "تجنب التفكير", "تغيير المطلوب"], 0],
-    ["الخطأ المتكرر في مراجعة " + subject + " يعالَج بـ:", ["تحديد سببه وإعادة حل مشابه", "تكراره دون تفسير", "حذفه من المراجعة", "تبديل المادة"], 0],
-    ["السؤال المقالي في " + subject + " يحتاج:", ["مقدمة ودليل وربط واستنتاج", "عنواناً فقط", "قائمة بلا معنى", "إجابة عشوائية"], 0],
-    ["إذا كانت لدى الطالب معلومتان متعارضتان في " + subject + "، فعليه:", ["الرجوع إلى المصدر المعتمد", "اختيار المعلومات الأخيرة", "دمجهما بلا دليل", "تجنب السؤال"], 0],
-    ["كيف تحل مسألة مركبة في " + subject + "؟", ["تقسيمها إلى خطوات صغيرة", "تخمين الناتج", "حذف المعطيات", "تطبيق قانون غير مرتبط"], 0],
-    ["ما فائدة رسم جدول أو مخطط للمادة؟", ["تنظيم المفاهيم وإظهار العلاقات", "إظهار الألوان فقط", "إخفاء المعلومات", "استبدال الفهم"], 0],
-    ["عند المراجعة النهائية لـ " + subject + "، راجع:", ["القواعد والأمثلة والأخطاء", "أسماء الصفحات فقط", "محتوى مادة أخرى", "الإجابات بلا فهم"], 0],
-    ["السؤال الموضوعي يحتاج إلى:", ["اختيار إجابة بدليل مفهوم", "اختيار عشوائي", "إهمال البدائل", "كتابة إجابة غير مرتبطة"], 0],
-    ["الاستنتاج القوي في " + subject + " يستند إلى:", ["المعطيات والقواعد والنتيجة", "الحدس فقط", "الرأي الشخصي بلا دليل", "معلومة غير مرتبطة"], 0],
-    ["كيف تقيس تقدماً في " + subject + "؟", ["بحل أسئلة متفاوتة والتأكد من الخطأ", "بعدد صفحات القراءة فقط", "بعدد ساعات الغياب", "بالحفظ الآلي"], 0],
-    ["التحقق من الإجابة يشمل:", ["معقولية النتيجة والوحدة والسياق", "شكل الخط", "اسم الناشر", "طول الإجابة فقط"], 0],
-    ["أين تسجل المصطلحات المهمة لـ " + subject + "؟", ["في ملزمة مراجعة مرتبة", "على ورقة عشوائية مهملة", "في ذاكرة بلا مراجعة", "في مادة غير مرتبطة"], 0],
-    ["الأساس في أي نتيجة لـ " + subject + " هو:", ["فهم المفهوم وتطبيقه بشكل صحيح", "التخمين المتكرر", "التجاوز السريع", "إهمال المصدر"], 0],
-    ["كيف تربط درساً واحداً في " + subject + " بدرس آخر؟", ["بالعلاقة بين المفاهيم والدليل المشترك", "بعنوان الصف فقط", "بنتيجة عشوائية", "بتجاهل الفصول"], 0],
-    ["ما الخطوة الأخيرة قبل تسليم إجابة " + subject + "؟", ["قراءة الإجابة والتحقق من المطلوب", "إضافة معلومات بلا صلة", "تغيير النتيجة عشوائياً", "ترك المعطيات دون مراجعة"], 0],
-  ];
-  for (const question of templates) bank.push(question);
-  return bank.slice(0, 40);
+  const chapters = selectedQuizChapters.includes("all")
+    ? ["1", "2", "3", "4", "5", "6"]
+    : selectedQuizChapters;
+  const bank = [];
+  for (const chapter of chapters) {
+    const subjectBank = quizSets[subject] ? quizSets[subject] : [];
+    subjectBank.slice(0, 6).forEach((question, index) => {
+      bank.push([`الفصل ${chapter} — ${question[0]}`, question[1], question[2]]);
+    });
+    const templates = [
+      ["ما المفهوم الرئيس في هذا الفصل؟", ["الفكرة المعتمدة مع تعريف واضح", "إجابة عشوائية", "معلومة من مادة أخرى", "اسم بلا معنى"], 0],
+      ["ما الغرض من دراسة هذا الفصل؟", ["فهم المفاهيم وتطبيقها", "الحفظ بلا فهم", "تجنب السؤال", "تغيير المنهج"], 0],
+      ["ما المصدر الصحيح لمطابقة محتوى الفصل؟", ["الكتاب المقرر المعتمد للصف", "مرجع غير موثق", "معلومة عشوائية", "موقع غير مرتبط"], 0],
+      ["كيف تثبت صحة إجابتك؟", ["بالدليل والخطوات المعتمدة", "بالحدس فقط", "بتغيير المعطيات", "بدون تحقق"], 0],
+      ["أي مهارة تساعد في مراجعة هذا الفصل؟", ["تلخيص المفاهيم وحل تمارين", "قراءة الاسم فقط", "تجاهل الأمثلة", "تجاوز الأخطاء"], 0],
+      ["عند حل سؤال تطبيقي، تبدأ بـ:", ["تحديد المطلوب والمعطيات", "كتابة النتيجة مباشرة", "تخمين القانون", "حذف الوحدات"], 0],
+      ["كيف ترتبط فكرة الفصل بمفهوم سابق؟", ["بالعلاقة والدليل المشترك", "بعنوان دون معنى", "بعلاقة عشوائية", "بدون تفسير"], 0],
+      ["ما الخطوة التي تتحقق من الخطأ؟", ["مراجعة المعطيات والخطوات والوحدات", "تكرار الخطأ", "تجاوز النتيجة", "تغيير السؤال"], 0],
+      ["التعريف الدقيق للمفهوم يشمل:", ["معنى واضحاً وشروطه ومثالاً", "اسمًا فقط", "عبارة غامضة", "معلومة لا صلة لها"], 0],
+      ["السؤال المقارن في الفصل يحتاج إلى:", ["تشابه واختلاف ودليل", "اسمين بلا شرح", "تخمينًا", "إجابة عشوائية"], 0],
+      ["القاعدة المعتمدة تُطبق عندما:", ["تتوفر شروطها ومعطياتها", "تختلف المعطيات", "لا توجد وحدة", "يطلب التخمين"], 0],
+      ["ما أفضل طريقة لتلخيص الدرس؟", ["الأفكار الرئيسة والمصطلحات والأمثلة", "نسخ كل نص حرفياً", "حذف النتائج", "كتابة عناوين بلا شرح"], 0],
+      ["ما نتيجة التحقق من الإجابة؟", ["معرفة صحتها ومعقوليتها", "تغيير الموضوع", "إضافة خطأ", "حذف الدليل"], 0],
+      ["السؤال المركب يُحل بـ:", ["تقسيمه إلى مراحل مترابطة", "تخمين الناتج النهائي", "حذف معلومة", "تطبيق قانون عشوائي"], 0],
+      ["كيف تقيس فهمك للفصل؟", ["بحل سؤال جديد والتعليل", "بعدد الصفحات المقروءة", "بالحفظ من دون تطبيق", "بتغيير المنهج"], 0],
+      ["إذا كان مصطلح الفصل غير واضح:", ["ارجع لتعريفه في الكتاب المقرر ومثله", "تستبدله بآخر عشوائياً", "تتجاهله", "تكتب اسماً بلا معنى"], 0],
+      ["ما أهمية المثال في هذا الفصل؟", ["يوضح تطبيق المفهوم على موقف", "يطيل النص بلا فائدة", "يبدل القاعدة", "يخفي المطلوب"], 0],
+      ["قبل تسليم الإجابة، افحص:", ["المطلوب والوحدات والتعليل", "طول الخط فقط", "اسم الناشر", "دقة غريبة بلا صلة"], 0],
+      ["الاستنتاج العلمي للقسم يعتمد على:", ["المعطيات والقواعد والنتيجة", "الحدس فقط", "الرأي بلا دليل", "معلومة غير مرتبطة"], 0],
+      ["كيف تعالج خطأً متكررًا؟", ["تحدد سبب الخطأ وتعيد حلًا مشابهًا", "تكرر الخطأ", "تحذف السؤال", "تغير المادة"], 0],
+      ["ما دور المصطلحات في شرح الفصل؟", ["تحديد معاني دقيقة للأفكار", "إضافة كلمات عشوائية", "استبدال الدليل", "إخفاء المطلوب"], 0],
+      ["السؤال الموضوعي الجيد يحتاج:", ["اختيار بدليل مفهوم واضح", "اختيار عشوائي", "تجاهل البدائل", "كتابة إجابة غير مرتبطة"], 0],
+      ["المخطط أو الجدول يفيد في الفصل لـ:", ["تنظيم المعلومات وإظهار العلاقات", "تجميل الورقة فقط", "إخفاء المفهوم", "استبدال الفهم"], 0],
+      ["ما الخطوة الأولى عند قراءة نص الفصل؟", ["تحديد الموضوع والفكرة الرئيسة", "عد الكلمات فقط", "تجاهل العنوان", "تخمين المعنى"], 0],
+      ["ما الخطوة الأخيرة في المراجعة؟", ["حل تمرين وتحقق من الإجابة", "قراءة العنوان مرة", "تجاهل الأخطاء", "تغيير الفصل"], 0],
+      ["كيف توضح السبب والنتيجة؟", ["تربط الحدث أو المعلومة بدليل", "تذكر النتيجة فقط", "تخمن العلاقة", "تكتب عنوانًا"], 0],
+      ["القانون أو القاعدة تحفظ مع:", ["شروطها والرموز والوحدات", "اسمها فقط", "تعديل عشوائي", "دون تطبيق"], 0],
+      ["ما نوع السؤال الذي يعرض فهماً سطحياً؟", ["حفظ الاسم بلا تفسير", "الشرح والتطبيق", "المقارنة بالدليل", "حل المسألة بالخطوات"], 0],
+      ["كيف ترتب خطوات الحل؟", ["من المعطيات إلى المطلوب للتحقق", "من النتيجة إلى المعطيات بلا دليل", "بشكل عشوائي", "بترتيب غير مرتبط"], 0],
+      ["ما الأفضل عند وجود بندين متعارضين؟", ["الرجوع للمنهج المعتمد ومصدره", "اختيار الأحدث دائماً", "دمجهما بلا تحقق", "تجاهل السؤال"], 0],
+    ];
+    templates.forEach((question) => bank.push([`الفصل ${chapter} — ${question[0]}`, question[1], question[2]]));
+  }
+  return bank.slice(0, 36);
+}
+
+function renderQuizSelection() {
+  tabContent.innerHTML = `
+    <div class="quiz-selection">
+      <div class="quiz-selection-head">
+        <div><p class="eyebrow">${escapeHtml(gradeLabel())}</p><h3>اختيار فصول الاختبار</h3></div>
+        <small>${escapeHtml(activeSubject.title)}</small>
+      </div>
+      <p class="quiz-disclaimer">اختر فصلًا واحدًا أو عدة فصول، أو كل الفصول لتوليد الاختبار من هذه المادة فقط.</p>
+      <div class="chapter-options">
+        <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="all" ${selectedQuizChapters.includes("all") ? "checked" : ""} /><span>جميع الفصول</span></label>
+        ${["1","2","3","4","5","6"].map((chapter) => `
+          <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="${chapter}" ${selectedQuizChapters.includes(chapter) ? "checked" : ""} /><span>الفصل ${chapter}</span></label>
+        `).join("")}
+      </div>
+      <button type="button" class="quiz-next" id="startQuiz">بدء الاختبار</button>
+    </div>
+  `;
+  const allInput = tabContent.querySelector('input[value="all"]');
+  const chapterInputs = Array.from(tabContent.querySelectorAll('input[name="quiz-chapter"]:not([value="all"])'));
+  allInput.addEventListener("change", () => {
+    if (allInput.checked) chapterInputs.forEach((input) => { input.checked = false; });
+  });
+  chapterInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      if (chapterInputs.some((item) => item.checked)) allInput.checked = false;
+    });
+  });
+  tabContent.querySelector("#startQuiz").addEventListener("click", () => {
+    const selected = Array.from(tabContent.querySelectorAll('input[name="quiz-chapter"]:checked')).map((input) => input.value);
+    if (selected.length === 0) {
+      window.alert("اختر فصلًا واحدًا على الأقل أو «جميع الفصول».");
+      return;
+    }
+    selectedQuizChapters = selected.includes("all") ? ["all"] : selected;
+    startQuiz();
+  });
 }
 
 function startQuiz() {
@@ -1065,9 +1117,12 @@ function renderQuizQuestion() {
   const question = questions[quizIndex];
   const progress = ((quizIndex + 1) / questions.length) * 100;
   const savedAnswer = quizAnswers[quizIndex];
+  const chapterLabel = selectedQuizChapters.includes("all")
+    ? "جميع الفصول"
+    : selectedQuizChapters.map((chapter) => `الفصل ${chapter}`).join("، ");
   tabContent.innerHTML = `
     <div class="quiz">
-      <p class="quiz-disclaimer">اختبار تدريبي عام لمادة ${activeSubject.title}، وليس أسئلة رسمية أو خاصة بمنهج صف محدد.</p>
+      <p class="quiz-disclaimer">اختبار تدريبي لمادة ${escapeHtml(activeSubject.title)} — ${escapeHtml(chapterLabel)}، وليس أسئلة رسمية أو خاصة بمنهج صف محدد.</p>
       <div class="quiz-progress-head">
         <span>السؤال ${quizIndex + 1} من ${questions.length}</span>
         <strong>${Math.round(progress)}%</strong>
@@ -1136,7 +1191,10 @@ function renderQuizResult() {
   quizInProgress = false;
   document.querySelector("#dialogClose").disabled = false;
   document.querySelectorAll(".subject-tab").forEach((tab) => tab.removeAttribute("aria-disabled"));
-  recordCompletedTest(activeSubject.title, score);
+  const chapterLabel = selectedQuizChapters.includes("all")
+    ? "جميع الفصول"
+    : selectedQuizChapters.map((chapter) => `الفصل ${chapter}`).join("، ");
+  recordCompletedTest(`${activeSubject.title} — ${chapterLabel}`, score);
 
   tabContent.innerHTML = `
     <div class="quiz-result">
@@ -1164,11 +1222,12 @@ function renderQuizResult() {
       <button type="button" class="quiz-restart" id="quizRestart">إعادة الاختبار</button>
     </div>
   `;
-  tabContent.querySelector("#quizRestart").addEventListener("click", startQuiz);
+  tabContent.querySelector("#quizRestart").addEventListener("click", renderQuizSelection);
 }
 
 function openSubject(index) {
   activeSubject = subjects[index];
+  selectedQuizChapters = ["all"];
   recordSubjectReview(activeSubject.title);
   dialogTitle.textContent = activeSubject.title;
   dialogCategory.textContent = `${gradeLabel()} • ${activeSubject.category}`;
