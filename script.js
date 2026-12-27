@@ -49,6 +49,7 @@ const progressStorageKey = "study-progress-v1";
 let activeSubject = null;
 let activeTab = "ملخصات";
 let libraryCatalog = null;
+let quizInProgress = false;
 
 async function loadLibraryCatalog() {
   if (libraryCatalog) return libraryCatalog;
@@ -237,7 +238,8 @@ const tabLabels = {
   midyear: "أسئلة نصف السنة",
   ministerial: "الأسئلة الوزارية",
   "teacher-notes": "ملازم المدرسين",
-  quiz: "اختبر نفسك"
+  quiz: "اختبر نفسك",
+  "ai-assistant": "المساعد الذكي"
 };
 
 const quizSets = {
@@ -690,53 +692,42 @@ async function renderLibraryTab() {
   const entry = getLibraryEntry(activeSubject);
   const tab = activeTab === "الكتب" ? "books" : activeTab === "ملخصات" ? "ملخصات" : activeTab;
   const markdownPath = entry && entry.tabs ? entry.tabs[tab] : "";
-  const fileUrl = markdownPath ? `./${markdownPath}` : "";
   const assignedKey = getTrainingResourceKey(activeSubject, activeTab);
-  const assignedEntry = getTrainingResources()[assignedKey] || {};
-  const assignedFileUrl = assignedEntry.localFile || assignedEntry.url;
+  const assigned = getTrainingResources()[assignedKey] || {};
+  const viewerUrl = assigned.localFile || assigned.url || (markdownPath ? `./${markdownPath}` : "");
   const label = tabLabels[activeTab];
 
   tabContent.innerHTML = `
     <div class="training-resource">
-      <div class="training-disclaimer">
-        <strong>${escapeHtml(label)}</strong>
-        <span>${entry ? "مربوطة تلقائياً بملف المكتبة الخاص بهذه المرحلة والصف والمادة." : "لم يُوجد ملف مكتبة مطابق بعد؛ يمكن إسناد مصدر يدويًا أدناه."}</span>
-      </div>
-      ${fileUrl ? `
-        <a class="teacher-file-link training-file" href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener noreferrer">
-          فتح ملف ${activeTab === "الكتب" ? "بطاقة الكتاب والفهرس" : "المراجعة المركزة"}
-        </a>
-      ` : ""}
-      ${assignedFileUrl ? `
-        <a class="teacher-file-link training-file" href="${escapeHtml(assignedFileUrl)}" ${assignedEntry.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>
-          فتح المصدر أو ملف PDF المسند
-        </a>
-      ` : ""}
-      ${entry ? `
-        <div class="training-summary">
-          <article><span>1</span><p><strong>المرحلة والصف:</strong> ${escapeHtml(entry.stage)} — الصف ${escapeHtml(entry.grade)}${entry.branch ? ` — الفرع ${escapeHtml(entry.branch)}` : ""}</p></article>
-          <article><span>2</span><p><strong>المطابقة:</strong> ${escapeHtml(entry.curriculumMatchNotice)}</p></article>
-          <article><span>3</span><p><strong>الملفات:</strong> بطاقة مرجعية وملزمة مراجعة في مجلد library-content.</p></article>
+      <div class="library-viewer-head">
+        <div>
+          <strong>${escapeHtml(label)}</strong>
+          <span>${escapeHtml(entry ? `${gradeLabel()} — ${activeSubject.title}` : activeSubject.title)}</span>
         </div>
-      ` : ""}
-      <details class="teacher-admin training-admin">
-        <summary>إسناد رابط أو ملف PDF لهذه المادة والتبويب</summary>
+        <button type="button" class="resource-assign-toggle" id="resourceAssignToggle">إسناد ملف أو رابط</button>
+      </div>
+      ${viewerUrl
+        ? `<iframe class="library-viewer" title="${escapeHtml(label)}" src="${escapeHtml(viewerUrl)}"></iframe>`
+        : `<div class="resource-empty"><strong>لا يوجد محتوى مربوطاً بعد لهذه المادة.</strong><p>استخدم زر الإسناد لإضافة رابط أو ملف PDF محلي.</p></div>`}
+      <details class="teacher-admin training-admin resource-assign-panel" id="resourceAssignPanel">
+        <summary>إسناد رابط أو ملف PDF</summary>
         <form class="teacher-admin-form" id="trainingResourceForm">
-          <label>رابط PDF الموثوق<input type="url" name="url" placeholder="https://example.com/file.pdf" /></label>
+          <label>رابط PDF الموثوق<input type="url" name="url" value="${escapeHtml(assigned.url || "")}" placeholder="https://example.com/file.pdf" /></label>
           <label>ملف PDF محلي<input type="file" name="file" accept="application/pdf,.pdf" /></label>
-          <p class="copyright-note">نحترم حقوق النشر: يُسنَد المحتوى فقط إذا كان متاحاً للمشاركة أو للجهة المخولة بنشره.</p>
-          <div class="teacher-admin-actions"><button type="submit" class="teacher-save">حفظ الإسناد</button></div>
+          <p class="copyright-note">نحترم حقوق النشر: يُسنَد المحتوى فقط إذا كان متاحاً للمشاركة.</p>
+          <div class="teacher-admin-actions">
+            <button type="submit" class="teacher-save">حفظ الإسناد</button>
+            ${assigned.url || assigned.localFile ? '<button type="button" class="teacher-remove" id="removeAssignedResource">حذف الإسناد</button>' : ""}
+          </div>
         </form>
       </details>
     </div>
   `;
+  const panel = tabContent.querySelector("#resourceAssignPanel");
+  tabContent.querySelector("#resourceAssignToggle").addEventListener("click", () => {
+    panel.open = !panel.open;
+  });
   const key = getTrainingResourceKey(activeSubject, activeTab);
-  const resources = getTrainingResources();
-  const assigned = resources[key] || {};
-  if (assigned.url) {
-    const urlInput = tabContent.querySelector('input[name="url"]');
-    if (urlInput) urlInput.value = assigned.url;
-  }
   const form = tabContent.querySelector("#trainingResourceForm");
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -782,6 +773,91 @@ async function renderLibraryTab() {
     }
     renderLibraryTab();
   });
+  const removeButton = tabContent.querySelector("#removeAssignedResource");
+  if (removeButton) {
+    removeButton.addEventListener("click", () => {
+      if (!window.confirm("هل تريد حذف الإسناد لهذا التبويب والمادة؟")) return;
+      const next = getTrainingResources();
+      delete next[key];
+      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
+      renderLibraryTab();
+    });
+  }
+}
+
+function renderAIAssistant() {
+  const context = `${gradeLabel()} — ${stageSelect.value.startsWith("إعدادية") ? `الفرع ${stageSelect.value.replace("إعدادية ", "")}` : "المادة المشتركة"} — ${activeSubject.title}`;
+  tabContent.innerHTML = `
+    <div class="ai-assistant">
+      <div class="ai-context">
+        <div class="ai-avatar">م</div>
+        <div><strong>المساعد الذكي للمادة</strong><span>${escapeHtml(context)}</span></div>
+      </div>
+      <div class="ai-messages" id="aiMessages" aria-live="polite">
+        <div class="ai-message assistant"><strong>المساعد</strong><p>مرحباً. أنا أراجع معك في مادة ${escapeHtml(activeSubject.title)} وفق الصف والمرحلة والفرع المحددين تلقائياً. اسألني عن تعريف أو قاعدة أو خطوات حل أو شرح مفهوم.</p></div>
+      </div>
+      <form class="ai-composer" id="aiComposer">
+        <input type="text" name="message" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك داخل هذه المادة…" required />
+        <button type="submit">إرسال</button>
+      </form>
+    </div>
+  `;
+
+  const form = tabContent.querySelector("#aiComposer");
+  const messages = tabContent.querySelector("#aiMessages");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = form.elements.message;
+    const question = input.value.trim();
+    if (!question) return;
+    messages.insertAdjacentHTML("beforeend", `<div class="ai-message user"><strong>أنت</strong><p>${escapeHtml(question)}</p></div>`);
+    input.value = "";
+    const reply = await getAssistantReply(question);
+    messages.insertAdjacentHTML("beforeend", `<div class="ai-message assistant"><strong>المساعد</strong><p>${escapeHtml(reply)}</p></div>`);
+    messages.scrollTop = messages.scrollHeight;
+  });
+}
+
+async function getAssistantReply(question) {
+  await loadLibraryCatalog();
+  const entry = getLibraryEntry(activeSubject);
+  let linkedContent = "";
+  if (entry && entry.reviewPath) {
+    try {
+      const response = await fetch(`./${entry.reviewPath}`);
+      if (response.ok) linkedContent = await response.text();
+    } catch {
+      linkedContent = "";
+    }
+  }
+
+  const normalized = question.toLowerCase();
+  const subject = activeSubject.title;
+  const contextLine = `${gradeLabel()} — مادة ${subject}`;
+  if (/(تعريف|ما معنى|مفهوم)/.test(normalized)) {
+    return `${contextLine}: ابدأ بتحديد مصطلح واحد، اكتب التعريف المعتمد من الكتاب المقرر، ثم مثله بمثال بسيط. ${linkedContent ? "تعيد الملزمة المرتبطة تذكيرك بكتابة التعريف ومثال واحد لكل مفهوم أساسي." : "استخدم بطاقة المادة للمفاهيم المطلوبة."}`;
+  }
+  if (/(حل|خطوات|طريقة|مسألة|تمرين)/.test(normalized)) {
+    return `${contextLine}: اتبع خمس خطوات: اقرأ المطلوب، استخرج المعطيات، اختر القاعدة أو القانون مع شروطه، نفذ الخطوات ووحداتها بوضوح، ثم تحقق من معقولية الناتج وصياغته.`;
+  }
+  if (/(شرح|فسر|لماذا|سبب)/.test(normalized)) {
+    return `${contextLine}: الشرح الجيد يربط التعريف بالدليل ثم بمثال أو نتيجة من كتاب المقرر. قسّم سؤالك إلى: ما المفهوم؟ ما السبب؟ ما النتيجة؟ وما الدليل؟`;
+  }
+  if (/(اختبار|امتحان|مراجعة|اختبر)/.test(normalized)) {
+    return `${contextLine}: راجع التعاريف أولاً، ثم القواعد أو القوانين، وحل تمارين متنوعة وأخطاء شائعة. استخدم الاختبار الموجود في تبويب «اختبر نفسك» لترجيح النقاط التي تحتاج مراجعة.`;
+  }
+  if (/(قاعدة|قانون|تطبيق)/.test(normalized)) {
+    return `${contextLine}: اذكر القاعدة، شروط تطبيقها، ووحداتها إن وجدت. بعد ذلك عوض بقيمة أو مثال واحد من المنهج المعتمد وتأكد من الناتج.`;
+  }
+  if (entry && linkedContent) {
+    const usefulLines = linkedContent
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#") && line.length > 12)
+      .slice(0, 5);
+    return `${contextLine}: أحتاج توضيحاً أوضح قليلاً. مرتبطاً بهذه المادة، ركز على: ${usefulLines.join(" ")}`;
+  }
+  return `${contextLine}: راجع المفهوم المحدد من الكتاب المقرر، اذكر المعطيات، واربط الإجابة بخطوة أو دليل واضح داخل مادة ${subject}. إذا كان سؤالك يحتوي تفاصيل إضافية فسأشرحه بدقة أكبر.`;
 }
 
 function renderTrainingResource() {
@@ -902,6 +978,10 @@ function renderTrainingResource() {
 
 function renderTab() {
   if (!activeSubject) return;
+  if (activeTab === "ai-assistant") {
+    renderAIAssistant();
+    return;
+  }
   if (activeTab === "teacher-notes") {
     renderTeacherNotes();
     return;
@@ -918,27 +998,57 @@ function renderTab() {
 }
 
 function getQuizQuestions() {
-  if (quizSets[activeSubject.title]) return quizSets[activeSubject.title];
   const subject = activeSubject.title;
-  const concepts = [
-    ["ما الخطوة الأولى عند بدء مراجعة " + subject + "؟", ["تحديد هدف ومراجعة المصطلحات", "تخمين الإجابة", "تجاوز الدرس", "النظر دون حل"], 0],
-    ["كيف نتحقق من فهم مفهوم في " + subject + "؟", ["حله في مثال بسيط", "حفظ الاسم فقط", "تجاهل الخطوات", "نسخ النص دون مراجعة"], 0],
-    ["أي مصدر تستخدمه للمطابقة النهائية؟", ["الكتاب المقرر المعتمد", "موقع عشوائي", "خاطبًا غير موثق", "لا مصدر"], 0],
-    ["ماذا تفعل عند وجود مصطلح غير واضح؟", ["تدوين تعريفه والرجوع للكتاب", "إهماله", "استبداله بغيره", "تغيير الموضوع"], 0],
-    ["ما فائدة حل أسئلة تطبيقية؟", ["ربط الفكرة بالممارسة", "إضاعة الوقت فقط", "تجميد الفهم", "تغيير المنهج"], 0],
-    ["الخطوة الجيدة عند مراجعة شرح طويل هي:", ["تلخيص الأفكار الرئيسية", "حفظ كل كلمة عشوائيا", "تخطي العناوين", "تجنب الأمثلة"], 0],
-    ["إذا حصلت على إجابة خاطئة، فعليك:", ["مراجعة الخطأ وإعادة الحل", "تكرار الخطأ", "تجاهل السبب", "تغيير المادة"], 0],
-    ["أي طريقة تساعد على تثبيت الدرس؟", ["التطبيق المتكرر والتقويم الذاتي", "المراجعة مرة واحدة فقط", "الضغط في اللحظة الأخيرة", "عدم مراجعة الملاحظات"], 0],
-    ["لتحضير الاختبار، من الأفضل:", ["تقسيم المحتوى على أيام", "مراجعة كل شيء دفعة واحدة", "تجاهل الجدول", "دراسة مسألة واحدة فقط"], 0],
-    ["الخلاصة الجيدة لمادة " + subject + " تحتوي:", ["المفاهيم والدليل وتطبيق المثال", "إجابة عشوائية فقط", "عنوانًا بلا شرح", "الغياب عن المراجع"], 0]
+  const bank = quizSets[subject] ? [...quizSets[subject]] : [];
+  const templates = [
+    ["ما أفضل تعريف للمفهوم الرئيس في " + subject + "؟", ["فكرة أساسية ذات تطبيق وتوضيح", "اسم بلا معنى", "إجابة عشوائية", "معلومة لا ترتبط بالمادة"], 0],
+    ["ما الغرض من دراسة " + subject + "؟", ["فهم المعرفة وتطبيقها", "الحفظ بدون فهم", "تجنب التفكير", "تكرار الخطأ"], 0],
+    ["كيف تثبت صحة استنتاجك في " + subject + "؟", ["بالدليل والمرجع المعتمد", "بالحدس فقط", "بتغيير السؤال", "بدون تحقق"], 0],
+    ["عند حل سؤال في " + subject + "، الخطوة الأولى هي:", ["قراءة المعطيات وتحديد المطلوب", "كتابة الإجابة مباشرة", "تخمين القانون", "تجاوز النص"], 0],
+    ["أي سؤال يختبر فهم مادة " + subject + "؟", ["ما العلاقة بين المفهومين؟", "ما اسم اللاعب؟", "ما لون السماء؟", "كم ساعة باليوم؟"], 0],
+    ["المصطلح العلمي في " + subject + " يحتاج إلى:", ["تعريف وشروط استخدام وأمثلة", "اسم فقط", "تخمين عشوائي", "إخفاء المعنى"], 0],
+    ["كيف ترتبط الخطوات في مسألة " + subject + "؟", ["بترتيب منطقي قابل للتحقق", "بترتيب عشوائي", "بدون علاقة", "بتعديل المعطيات"], 0],
+    ["أفضل طريقة لمراجعة فصل " + subject + " هي:", ["تلخيص المفاهيم وحل تمارين", "قراءة سريعة بلا تطبيق", "حفظ الإجابات فقط", "تجنب الفصول الصعبة"], 0],
+    ["إذا اختلفت الإجابة عن النتيجة المتوقعة، فافعل:", ["راجع المعطيات والخطوات والوحدة", "كرر النتيجة نفسها بلا فحص", "احذف السؤال", "تغير القاعدة عشوائياً"], 0],
+    ["ما أهمية الأمثلة في " + subject + "؟", ["توضيح تطبيق الفكرة", "إطالة النص فقط", "إخفاء القاعدة", "استبدال الكتاب"], 0],
+    ["التعريف الجيد لمفهوم في " + subject + " يكون:", ["دقيقاً موجزاً مرتبطاً بالسياق", "غامضاً بلا دليل", "قائمة أسماء", "رأيًا بلا معنى"], 0],
+    ["قبل الإجابة النهائية في " + subject + "، يجب:", ["مراجعة الدليل والوحدة والصياغة", "تغيير المطلوب", "إهمال الخطوات", "نسخ الجواب"], 0],
+    ["ما مصدر مطابقة معلومات " + subject + "؟", ["الكتاب المقرر المعتمد للصف", "موقع غير موثق", "إجابة عشوائية", "أحد غير مختص"], 0],
+    ["المقارنة الناجحة في " + subject + " تتطلب:", ["وجه تشابه ووجه اختلاف ودليل", "ذكر اسمين فقط", "تخميناً", "تجاهل المعنى"], 0],
+    ["التلخيص الجيد لمادة " + subject + " يشمل:", ["الأفكار الرئيسة والمفاهيم", "كل كلمة بلا ترابط", "أمثلة بلا نتائج", "المحتوى غير المرتبط"], 0],
+    ["عند قراءة نص في " + subject + "، حدد:", ["الفكرة الرئيسة والكلمات المفتاحية", "شكل الخط فقط", "عدد الصفحات بلا قراءة", "اسم الناشر فقط"], 0],
+    ["القاعدة المستخدمة في حل سؤال يجب أن:", ["تنطبق على المعطيات والشروط", "تُستخدم دائماً بلا شروط", "تتعارض مع المعطيات", "تتجاهل الوحدات"], 0],
+    ["ما الهدف من التخطيط لحل سؤال " + subject + "؟", ["تقليل الأخطاء وترتيب الخطوات", "إطالة الوقت بلا فائدة", "تجنب التفكير", "تغيير المطلوب"], 0],
+    ["الخطأ المتكرر في مراجعة " + subject + " يعالَج بـ:", ["تحديد سببه وإعادة حل مشابه", "تكراره دون تفسير", "حذفه من المراجعة", "تبديل المادة"], 0],
+    ["السؤال المقالي في " + subject + " يحتاج:", ["مقدمة ودليل وربط واستنتاج", "عنواناً فقط", "قائمة بلا معنى", "إجابة عشوائية"], 0],
+    ["إذا كانت لدى الطالب معلومتان متعارضتان في " + subject + "، فعليه:", ["الرجوع إلى المصدر المعتمد", "اختيار المعلومات الأخيرة", "دمجهما بلا دليل", "تجنب السؤال"], 0],
+    ["كيف تحل مسألة مركبة في " + subject + "؟", ["تقسيمها إلى خطوات صغيرة", "تخمين الناتج", "حذف المعطيات", "تطبيق قانون غير مرتبط"], 0],
+    ["ما فائدة رسم جدول أو مخطط للمادة؟", ["تنظيم المفاهيم وإظهار العلاقات", "إظهار الألوان فقط", "إخفاء المعلومات", "استبدال الفهم"], 0],
+    ["عند المراجعة النهائية لـ " + subject + "، راجع:", ["القواعد والأمثلة والأخطاء", "أسماء الصفحات فقط", "محتوى مادة أخرى", "الإجابات بلا فهم"], 0],
+    ["السؤال الموضوعي يحتاج إلى:", ["اختيار إجابة بدليل مفهوم", "اختيار عشوائي", "إهمال البدائل", "كتابة إجابة غير مرتبطة"], 0],
+    ["الاستنتاج القوي في " + subject + " يستند إلى:", ["المعطيات والقواعد والنتيجة", "الحدس فقط", "الرأي الشخصي بلا دليل", "معلومة غير مرتبطة"], 0],
+    ["كيف تقيس تقدماً في " + subject + "؟", ["بحل أسئلة متفاوتة والتأكد من الخطأ", "بعدد صفحات القراءة فقط", "بعدد ساعات الغياب", "بالحفظ الآلي"], 0],
+    ["التحقق من الإجابة يشمل:", ["معقولية النتيجة والوحدة والسياق", "شكل الخط", "اسم الناشر", "طول الإجابة فقط"], 0],
+    ["أين تسجل المصطلحات المهمة لـ " + subject + "؟", ["في ملزمة مراجعة مرتبة", "على ورقة عشوائية مهملة", "في ذاكرة بلا مراجعة", "في مادة غير مرتبطة"], 0],
+    ["الأساس في أي نتيجة لـ " + subject + " هو:", ["فهم المفهوم وتطبيقه بشكل صحيح", "التخمين المتكرر", "التجاوز السريع", "إهمال المصدر"], 0],
+    ["كيف تربط درساً واحداً في " + subject + " بدرس آخر؟", ["بالعلاقة بين المفاهيم والدليل المشترك", "بعنوان الصف فقط", "بنتيجة عشوائية", "بتجاهل الفصول"], 0],
+    ["ما الخطوة الأخيرة قبل تسليم إجابة " + subject + "؟", ["قراءة الإجابة والتحقق من المطلوب", "إضافة معلومات بلا صلة", "تغيير النتيجة عشوائياً", "ترك المعطيات دون مراجعة"], 0],
   ];
-  return concepts;
+  for (const question of templates) bank.push(question);
+  return bank.slice(0, 40);
 }
 
 function startQuiz() {
   quizIndex = 0;
   quizAnswers = [];
+  quizInProgress = true;
+  document.querySelector("#dialogClose").disabled = true;
+  document.querySelectorAll(".subject-tab").forEach((tab) => {
+    if (tab.dataset.tab !== "quiz") tab.setAttribute("aria-disabled", "true");
+  });
   if (getQuizQuestions().length === 0) {
+    quizInProgress = false;
+    document.querySelector("#dialogClose").disabled = false;
     tabContent.innerHTML = `
       <div class="resource-empty">
         <strong>لا يتوفر اختبار موثّق لمادة ${activeSubject.title}.</strong>
@@ -1023,6 +1133,9 @@ function renderQuizResult() {
     count + (quizAnswers[index] === question[2] ? 1 : 0), 0);
   const score = Math.round(correctCount * pointsPerQuestion);
   const rating = getQuizRating(score);
+  quizInProgress = false;
+  document.querySelector("#dialogClose").disabled = false;
+  document.querySelectorAll(".subject-tab").forEach((tab) => tab.removeAttribute("aria-disabled"));
   recordCompletedTest(activeSubject.title, score);
 
   tabContent.innerHTML = `
@@ -1080,14 +1193,38 @@ bookShelf.addEventListener("click", (event) => {
 document.querySelector("#subjectTabs").addEventListener("click", (event) => {
   const tab = event.target.closest("[data-tab]");
   if (!tab) return;
+  if (quizInProgress) {
+    window.alert("أجب على جميع أسئلة الاختبار قبل الخروج أو تغيير التبويب.");
+    return;
+  }
   activeTab = tab.dataset.tab;
   document.querySelectorAll(".subject-tab").forEach((item) => item.classList.toggle("active", item === tab));
   renderTab();
 });
 
-document.querySelector("#dialogClose").addEventListener("click", () => subjectDialog.close());
+document.querySelector("#dialogClose").addEventListener("click", () => {
+  if (quizInProgress) {
+    window.alert("أجب على جميع الأسئلة أولاً حتى تظهر النتيجة وتُنتهي جلسة الاختبار.");
+    return;
+  }
+  subjectDialog.close();
+});
 subjectDialog.addEventListener("click", (event) => {
-  if (event.target === subjectDialog) subjectDialog.close();
+  if (event.target === subjectDialog) {
+    if (quizInProgress) window.alert("لا يمكن إغلاق نافذة المادة أثناء الاختبار.");
+    else subjectDialog.close();
+  }
+});
+subjectDialog.addEventListener("cancel", (event) => {
+  if (quizInProgress) {
+    event.preventDefault();
+    window.alert("لا يمكن الخروج من الاختبار قبل الإجابة على جميع الأسئلة.");
+  }
+});
+window.addEventListener("beforeunload", (event) => {
+  if (!quizInProgress) return;
+  event.preventDefault();
+  event.returnValue = "";
 });
 
 document.querySelector("#clearTodayProgress").addEventListener("click", () => {
