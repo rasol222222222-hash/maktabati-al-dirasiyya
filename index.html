@@ -23,9 +23,11 @@
         <a href="#categories">التصنيفات</a>
       </nav>
 
-      <button class="icon-button" type="button" aria-label="الوضع الليلي" id="themeButton">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
-      </button>
+      <div class="reading-modes" aria-label="وضع القراءة">
+        <button type="button" class="mode-button active" data-mode="normal" title="عادي">عادي</button>
+        <button type="button" class="mode-button" data-mode="sepia" title="سيبيا">مريح</button>
+        <button type="button" class="mode-button" data-mode="dark" title="داكن">داكن</button>
+      </div>
     </header>
 
     <main>
@@ -48,27 +50,64 @@
         </div>
       </section>
 
-      <section class="tools" id="categories" aria-label="التصنيفات والبحث">
+      <section class="tools" id="categories" aria-label="اختيار المرحلة والصف والبحث">
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
           <input id="searchInput" type="search" placeholder="ابحث عن كتاب، مادة أو موضوع..." autocomplete="off" />
         </label>
-        <div class="filters" id="filters" aria-label="تصفية التصنيفات"></div>
+        <div class="academic-filters">
+          <label>
+            <span>المرحلة</span>
+            <select id="stageSelect">
+              <option value="ابتدائية">الابتدائية</option>
+              <option value="متوسطة">المتوسطة</option>
+              <option value="إعدادية">الإعدادية</option>
+            </select>
+          </label>
+          <label>
+            <span>الصف</span>
+            <select id="gradeSelect"></select>
+          </label>
+          <label id="branchField" hidden>
+            <span>الفرع</span>
+            <select id="branchSelect">
+              <option value="علمي">علمي</option>
+              <option value="أدبي">أدبي</option>
+            </select>
+          </label>
+        </div>
       </section>
 
       <section class="resources" id="resources">
         <div class="section-heading">
           <div>
             <p class="eyebrow">المواد الدراسية</p>
-            <h2>أحدث المراجع والكتب</h2>
+            <h2 id="shelfTitle">مكتبة الصف الأول الابتدائي</h2>
           </div>
-          <span id="resultCount" class="result-count"></span>
+          <span id="resultCount" class="result-count">0 مواد</span>
         </div>
-        <div class="cards" id="cards"></div>
+        <div class="book-shelf" id="bookShelf"></div>
         <div class="empty-state" id="emptyState" hidden>
           <p>لا توجد نتائج مطابقة للبحث.</p>
         </div>
       </section>
+
+      <dialog class="subject-dialog" id="subjectDialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow" id="dialogCategory"></p>
+            <h2 id="dialogTitle"></h2>
+          </div>
+          <button type="button" class="dialog-close" id="dialogClose" aria-label="إغلاق">×</button>
+        </div>
+        <div class="subject-tabs" id="subjectTabs" role="tablist">
+          <button type="button" class="subject-tab active" data-tab="ملخصات" role="tab">الملخصات</button>
+          <button type="button" class="subject-tab" data-tab="monthly" role="tab">الأسئلة الشهرية</button>
+          <button type="button" class="subject-tab" data-tab="midyear" role="tab">أسئلة نصف السنة</button>
+          <button type="button" class="subject-tab" data-tab="ministerial" role="tab">الأسئلة الوزارية</button>
+        </div>
+        <div class="tab-content" id="tabContent"></div>
+      </dialog>
     </main>
 
     <footer>
