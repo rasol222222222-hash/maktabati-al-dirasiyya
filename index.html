@@ -50,6 +50,22 @@
         </div>
       </section>
 
+      <section class="progress-section" aria-labelledby="dailyProgressTitle">
+        <div class="progress-heading">
+          <div>
+            <p class="eyebrow">إنجازاتك الدراسية</p>
+            <h2 id="dailyProgressTitle">مستواي اليوم</h2>
+          </div>
+          <button type="button" class="clear-progress" id="clearTodayProgress">تصفير سجل اليوم</button>
+        </div>
+        <div class="daily-stats" id="dailyStats" aria-live="polite"></div>
+        <div class="weekly-progress">
+          <h3>تطور المستوى — آخر 7 أيام</h3>
+          <div class="weekly-chart" id="weeklyChart" role="img" aria-label="معدل الدرجات خلال آخر سبعة أيام"></div>
+          <p class="chart-caption" id="chartCaption">المعدل اليومي من 100؛ الأيام التي لم تُجرَ فيها اختبارات تظهر دون درجة.</p>
+        </div>
+      </section>
+
       <section class="tools" id="categories" aria-label="اختيار المرحلة والصف والبحث">
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>

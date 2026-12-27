@@ -37,9 +37,139 @@ const subjectDialog = document.querySelector("#subjectDialog");
 const dialogTitle = document.querySelector("#dialogTitle");
 const dialogCategory = document.querySelector("#dialogCategory");
 const tabContent = document.querySelector("#tabContent");
+const progressStorageKey = "study-progress-v1";
 
 let activeSubject = null;
 let activeTab = "ملخصات";
+
+function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function readProgressData() {
+  const saved = localStorage.getItem(progressStorageKey);
+  if (!saved) return { tests: [], reviews: {} };
+
+  const data = JSON.parse(saved);
+  const validData = data && typeof data === "object" && !Array.isArray(data);
+  const validTests = validData && Array.isArray(data.tests) && data.tests.every((test) =>
+    test && typeof test.date === "string" && typeof test.subject === "string" &&
+    Number.isFinite(test.score) && test.score >= 0 && test.score <= 100);
+  const validReviews = validData && data.reviews && typeof data.reviews === "object" &&
+    !Array.isArray(data.reviews) &&
+    Object.values(data.reviews).every((subjectsForDay) =>
+      Array.isArray(subjectsForDay) && subjectsForDay.every((subject) => typeof subject === "string"));
+
+  if (!validTests || !validReviews) {
+    throw new Error("تعذر قراءة سجل التقدم المحفوظ: تنسيق البيانات غير صالح.");
+  }
+  return data;
+}
+
+function saveProgressData(data) {
+  localStorage.setItem(progressStorageKey, JSON.stringify(data));
+}
+
+function getRating(score) {
+  if (score >= 90) return "ممتاز";
+  if (score >= 80) return "جيد جداً";
+  if (score >= 65) return "جيد";
+  if (score >= 50) return "متوسط";
+  return "تحتاج مراجعة";
+}
+
+function getDailyAverage(tests) {
+  if (tests.length === 0) return null;
+  return tests.reduce((total, test) => total + test.score, 0) / tests.length;
+}
+
+function getStudyStreak(data, today) {
+  const activeDays = new Set([
+    ...data.tests.map((test) => test.date),
+    ...Object.entries(data.reviews)
+      .filter(([, reviewedSubjects]) => reviewedSubjects.length > 0)
+      .map(([date]) => date)
+  ]);
+  if (!activeDays.has(today)) return 0;
+
+  let streak = 0;
+  const date = new Date(`${today}T12:00:00`);
+  while (activeDays.has(getLocalDateKey(date))) {
+    streak += 1;
+    date.setDate(date.getDate() - 1);
+  }
+  return streak;
+}
+
+function renderProgress() {
+  const data = readProgressData();
+  const today = getLocalDateKey();
+  const todaysTests = data.tests.filter((test) => test.date === today);
+  const todaysReviews = data.reviews[today] || [];
+  const average = getDailyAverage(todaysTests);
+  const averageLabel = average === null
+    ? "—"
+    : new Intl.NumberFormat("ar-IQ", { maximumFractionDigits: 1 }).format(Math.round(average * 10) / 10);
+  const rating = average === null ? "لا توجد نتائج بعد" : getRating(average);
+
+  document.querySelector("#dailyStats").innerHTML = `
+    <div class="daily-stat"><span>معدل درجات اليوم</span><strong>${averageLabel}</strong><small>${rating}</small></div>
+    <div class="daily-stat"><span>الاختبارات المنجزة</span><strong>${todaysTests.length}</strong><small>اليوم</small></div>
+    <div class="daily-stat"><span>المواد المراجعة</span><strong>${todaysReviews.length}</strong><small>اليوم</small></div>
+    <div class="daily-stat"><span>الأيام المتتالية</span><strong>${getStudyStreak(data, today)}</strong><small>يوم نشاط متواصل</small></div>
+  `;
+
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - index));
+    const key = getLocalDateKey(date);
+    const tests = data.tests.filter((test) => test.date === key);
+    return {
+      date,
+      average: getDailyAverage(tests)
+    };
+  });
+  const chartDescription = days.map(({ date, average: dayAverage }) =>
+    `${new Intl.DateTimeFormat("ar-IQ", { weekday: "long" }).format(date)}: ${dayAverage === null ? "لا توجد اختبارات" : `${Math.round(dayAverage)} من 100`}`
+  ).join("، ");
+  const weeklyChart = document.querySelector("#weeklyChart");
+  weeklyChart.setAttribute("aria-label", `معدل الدرجات خلال آخر سبعة أيام. ${chartDescription}`);
+  weeklyChart.innerHTML = days.map(({ date, average: dayAverage }) => {
+    const score = dayAverage === null ? 0 : Math.round(dayAverage);
+    const dayLabel = new Intl.DateTimeFormat("ar-IQ", { weekday: "short" }).format(date);
+    const fullDate = new Intl.DateTimeFormat("ar-IQ", { day: "numeric", month: "short" }).format(date);
+    return `
+      <div class="chart-day" aria-hidden="true" title="${fullDate}: ${dayAverage === null ? "لا توجد اختبارات" : `${score} من 100`}">
+        <strong>${dayAverage === null ? "—" : score}</strong>
+        <div class="chart-bar-track"><span class="chart-bar" style="height:${score}%"></span></div>
+        <small>${dayLabel}</small>
+      </div>
+    `;
+  }).join("");
+  document.querySelector("#chartCaption").textContent = days.some((day) => day.average !== null)
+    ? "المعدل اليومي من 100؛ الأيام التي لم تُجرَ فيها اختبارات تظهر دون درجة."
+    : "لا توجد اختبارات مسجلة خلال الأيام السبعة الماضية.";
+}
+
+function recordSubjectReview(subject) {
+  const data = readProgressData();
+  const today = getLocalDateKey();
+  const todaysReviews = data.reviews[today] || [];
+  if (todaysReviews.includes(subject)) return;
+  data.reviews[today] = [...todaysReviews, subject];
+  saveProgressData(data);
+  renderProgress();
+}
+
+function recordCompletedTest(subject, score) {
+  const data = readProgressData();
+  data.tests.push({ date: getLocalDateKey(), subject, score });
+  saveProgressData(data);
+  renderProgress();
+}
 
 function gradeLabel() {
   if (stageSelect.value.startsWith("إعدادية")) {
@@ -420,6 +550,7 @@ function renderQuizResult() {
     count + (quizAnswers[index] === question[2] ? 1 : 0), 0);
   const score = Math.round(correctCount * pointsPerQuestion);
   const rating = getQuizRating(score);
+  recordCompletedTest(activeSubject.title, score);
 
   tabContent.innerHTML = `
     <div class="quiz-result">
@@ -451,6 +582,7 @@ function renderQuizResult() {
 
 function openSubject(index) {
   activeSubject = subjects[index];
+  recordSubjectReview(activeSubject.title);
   dialogTitle.textContent = activeSubject.title;
   dialogCategory.textContent = `${gradeLabel()} • ${activeSubject.category}`;
   activeTab = "ملخصات";
@@ -484,6 +616,16 @@ subjectDialog.addEventListener("click", (event) => {
   if (event.target === subjectDialog) subjectDialog.close();
 });
 
+document.querySelector("#clearTodayProgress").addEventListener("click", () => {
+  if (!window.confirm("هل تريد تصفير نتائج الاختبارات والمواد المراجعة لهذا اليوم؟")) return;
+  const data = readProgressData();
+  const today = getLocalDateKey();
+  data.tests = data.tests.filter((test) => test.date !== today);
+  delete data.reviews[today];
+  saveProgressData(data);
+  renderProgress();
+});
+
 const readingModes = {
   normal: { bg: "#f6f7fb", surface: "#ffffff", text: "#202737", muted: "#7a8190", line: "#e7e9ef", hero: "#edf3ff" },
   sepia: { bg: "#f3eddf", surface: "#fbf7ea", text: "#4a4034", muted: "#776d5c", line: "#ddd2ba", hero: "#ede2c9" },
@@ -504,4 +646,5 @@ document.querySelector(".reading-modes").addEventListener("click", (event) => {
 });
 
 setReadingMode(localStorage.getItem("library-reading-mode") || "normal");
+renderProgress();
 updateGrades();
