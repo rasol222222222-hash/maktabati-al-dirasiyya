@@ -47,7 +47,7 @@ const tabContent = document.querySelector("#tabContent");
 const progressStorageKey = "study-progress-v1";
 
 let activeSubject = null;
-let activeTab = "ملخصات";
+let activeTab = "الكتب";
 let libraryCatalog = null;
 let quizInProgress = false;
 let selectedQuizChapters = ["all"];
@@ -234,11 +234,6 @@ function renderShelf() {
 
 const tabLabels = {
   الكتب: "بطاقات الكتب والفهرس",
-  ملخصات: "ملخصات المادة",
-  monthly: "الأسئلة الشهرية",
-  midyear: "أسئلة نصف السنة",
-  ministerial: "الأسئلة الوزارية",
-  "teacher-notes": "ملازم المدرسين",
   quiz: "اختبر نفسك",
   "ai-assistant": "المساعد الذكي"
 };
@@ -465,7 +460,6 @@ const quizSets = {
 let quizIndex = 0;
 let quizAnswers = [];
 
-const teacherNotesStorageKey = "teacher-notes-v1";
 const trainingResourcesStorageKey = "training-resources-v1";
 
 function escapeHtml(value) {
@@ -474,26 +468,6 @@ function escapeHtml(value) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-}
-
-function getTeacherNotesKey(subject) {
-  const branch = stageSelect.value.startsWith("إعدادية")
-    ? branchSelect.value
-    : "";
-  return [stageSelect.value, gradeSelect.value, branch, subject.title].filter(Boolean).join("|");
-}
-
-function getTeacherNotes() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(teacherNotesStorageKey) || "{}");
-    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveTeacherNotes(notes) {
-  localStorage.setItem(teacherNotesStorageKey, JSON.stringify(notes));
 }
 
 function getTrainingResourceKey(subject, tab) {
@@ -516,167 +490,6 @@ function getAcademicYear() {
   return `${startYear}-${startYear + 1}`;
 }
 
-function renderTeacherNotes() {
-  const notes = getTeacherNotes();
-  const key = getTeacherNotesKey(activeSubject);
-  const entry = notes[key] || {};
-  const isAvailable = entry.status === "available" && (entry.url || entry.localFile);
-  const fileUrl = entry.localFile || entry.url;
-
-  tabContent.innerHTML = `
-    <div class="teacher-notes">
-      <div class="teacher-card">
-        <div class="teacher-card-head">
-          <div>
-            <p class="eyebrow">${gradeLabel()}</p>
-            <h3>${escapeHtml(activeSubject.title)}</h3>
-          </div>
-          <span class="availability ${isAvailable ? "available" : "soon"}">${isAvailable ? "متوفر" : "قريباً"}</span>
-        </div>
-        <div class="teacher-card-details">
-          <div>
-            <span>المعلّم</span>
-            <strong>${escapeHtml(entry.teacher || "مرشح / معتمد لاحقاً")}</strong>
-            <small>${entry.teacher ? "مرشح/مقترح" : "بانتظار إسناد ملف PDF"}</small>
-          </div>
-          <div>
-            <span>السنة الدراسية</span>
-            <strong>${getAcademicYear()}</strong>
-          </div>
-        </div>
-        ${isAvailable && fileUrl ? `
-          <a class="teacher-file-link" href="${escapeHtml(fileUrl)}" ${entry.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>فتح ملازم المادة</a>
-        ` : ""}
-        <details class="teacher-admin">
-          <summary>إدارة ملازم هذه المادة</summary>
-          <form class="teacher-admin-form" id="teacherNotesForm">
-            <label>
-              اسم المعلّم
-              <input type="text" name="teacher" maxlength="100" value="${escapeHtml(entry.teacher || "")}" placeholder="اسم المدرس المقترح" />
-            </label>
-            <label>
-              رابط PDF الموثوق
-              <input type="url" name="url" value="${escapeHtml(entry.url || "")}" placeholder="https://example.com/file.pdf" />
-            </label>
-            <label>
-              ملف PDF محلي
-              <input type="file" name="file" accept="application/pdf,.pdf" />
-            </label>
-            <label class="teacher-status">
-              حالة التوفر
-              <select name="status">
-                <option value="soon" ${entry.status !== "available" ? "selected" : ""}>قريباً</option>
-                <option value="available" ${entry.status === "available" ? "selected" : ""}>متوفر</option>
-              </select>
-            </label>
-            <p class="copyright-note">نحترم حقوق النشر: يُضاف المحتوى فقط إذا كان متاحاً للمشاركة أو للمدرس/الجهة المخولة بنشره.</p>
-            <div class="teacher-admin-actions">
-              <button type="submit" class="teacher-save">حفظ</button>
-              ${entry.url || entry.localFile || entry.teacher ? '<button type="button" class="teacher-remove" id="removeTeacherNote">حذف بيانات المادة</button>' : ""}
-            </div>
-          </form>
-        </details>
-      </div>
-    </div>
-  `;
-
-  const form = tabContent.querySelector("#teacherNotesForm");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const formData = new FormData(form);
-    const teacher = String(formData.get("teacher") || "").trim();
-    const url = String(formData.get("url") || "").trim();
-    const status = String(formData.get("status") || "soon");
-    const file = formData.get("file");
-
-    if (url && !/^https?:\/\//i.test(url)) {
-      window.alert("أدخل رابطاً يبدأ بـ http:// أو https://.");
-      return;
-    }
-
-    let localFile = entry.localFile || "";
-    if (file && file.size > 0) {
-      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-        window.alert("يرجى اختيار ملف PDF فقط.");
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        window.alert("حجم الملف المحلي أكبر من حد التخزين الآمن 2 ميجابايت.");
-        return;
-      }
-      localFile = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error("تعذر قراءة الملف."));
-        reader.readAsDataURL(file);
-      }).catch(() => "");
-      if (!localFile) {
-        window.alert("تعذر حفظ ملف PDF المحلي.");
-        return;
-      }
-    }
-
-    if (status === "available" && !url && !localFile) {
-      window.alert("لتحديد حالة «متوفر»، أضف رابط PDF أو ملفاً محلياً.");
-      return;
-    }
-
-    const next = getTeacherNotes();
-    next[key] = { teacher, url, localFile, status };
-    try {
-      saveTeacherNotes(next);
-    } catch {
-      window.alert("تعذر حفظ الملف المحلي؛ استخدم رابط PDF أو ملفاً أصغر.");
-      return;
-    }
-    renderTeacherNotes();
-  });
-
-  const removeButton = tabContent.querySelector("#removeTeacherNote");
-  if (removeButton) {
-    removeButton.addEventListener("click", () => {
-      if (!window.confirm("هل تريد حذف بيانات وملازم هذه المادة؟")) return;
-      const next = getTeacherNotes();
-      delete next[key];
-      saveTeacherNotes(next);
-      renderTeacherNotes();
-    });
-  }
-}
-
-function getTrainingOverview(subject) {
-  return [
-    `الهدف العام: تعرّف المفاهيم الأساسية في مادة ${subject.title} وربطها بأمثلة من الكتاب المقرر.`,
-    `المراجعة الذهنية: راجع المصطلحات والقواعد والقوانين، ثم دوّن تعريفًا مختصرًا لكل عنصر من دون نسخ النص حرفيًا.`,
-    `التطبيق: حل مثال واحد أو سؤالًا واحدًا بعد كل محور، وتحقق من الخطوات والإجابة بمصادر الكتاب المعتمد.`,
-    `الخلاصة: أعد صياغة الدرس في 3 نقاط، وحدد سؤالًا لم يوضح لك واستفسر عنه قبل الاختبار.`,
-  ];
-}
-
-function getTrainingQuestions(subject, tab) {
-  const prefixes = {
-    monthly: ["سؤال شهري 1", "سؤال شهري 2", "سؤال شهري 3", "سؤال شهري 4", "سؤال شهري 5", "سؤال شهري 6"],
-    midyear: ["سؤال نصف السنة 1", "سؤال نصف السنة 2", "سؤال نصف السنة 3", "سؤال نصف السنة 4", "سؤال نصف السنة 5", "سؤال نصف السنة 6", "سؤال نصف السنة 7", "سؤال نصف السنة 8"],
-    ministerial: ["سؤال وزاري تدريبي 1", "سؤال وزاري تدريبي 2", "سؤال وزاري تدريبي 3", "سؤال وزاري تدريبي 4", "سؤال وزاري تدريبي 5", "سؤال وزاري تدريبي 6", "سؤال وزاري تدريبي 7", "سؤال وزاري تدريبي 8", "سؤال وزاري تدريبي 9", "سؤال وزاري تدريبي 10"]
-  };
-  const prompts = [
-    `اذكر فكرة رئيسية تعلمتها في مادة ${subject.title}.`,
-    `وضح مصطلحًا أساسيًا من الوحدات التي تمثلها مادة ${subject.title}.`,
-    `قارن بين مفهومين مرتبطين بمادة ${subject.title}.`,
-    `استخرج معلومة من مثال مأخوذ من الكتاب المقرر واربطها بالقانون أو التعريف المناسب.`,
-    `طبق قاعدة أو مفهومًا من مادة ${subject.title} على موقف بسيط.`,
-    `فسر السبب وراء النتيجة التي حصلت عليها عند حل تمرين تدريبي.`,
-    `رتب خطوات الحل أو الشرح في مادة ${subject.title}.`,
-    `صحح خطأ شائعًا يمكن أن يحدث أثناء مراجعة المادة.`,
-    `لخص فقرة قصيرة بمفرداتك مع الحفاظ على المعنى.`,
-    `اكتب استنتاجًا نهائيًا يدعم الإجابة بأدلة من الكتاب المقرر.`,
-  ];
-  return prefixes[tab].map((title, index) => ({
-    title,
-    question: prompts[index % prompts.length]
-  }));
-}
-
 function getLibraryEntry(subject) {
   const catalog = libraryCatalog && Array.isArray(libraryCatalog.items) ? libraryCatalog.items : [];
   const branch = stageSelect.value.startsWith("إعدادية") ? (stageSelect.value.includes("علمي") ? "علمي" : "أدبي") : null;
@@ -691,8 +504,7 @@ function getLibraryEntry(subject) {
 async function renderLibraryTab() {
   await loadLibraryCatalog();
   const entry = getLibraryEntry(activeSubject);
-  const tab = activeTab === "الكتب" ? "books" : activeTab === "ملخصات" ? "ملخصات" : activeTab;
-  const markdownPath = entry && entry.tabs ? entry.tabs[tab] : "";
+  const markdownPath = entry && entry.referencePath ? entry.referencePath : "";
   const assignedKey = getTrainingResourceKey(activeSubject, activeTab);
   const assigned = getTrainingResources()[assignedKey] || {};
   const viewerUrl = assigned.localFile || assigned.url || (markdownPath ? `./${markdownPath}` : "");
@@ -829,9 +641,9 @@ async function getAssistantReply(question) {
     ? "جميع الفصول"
     : selectedQuizChapters.map((chapter) => `الفصل ${chapter}`).join("، ");
   let linkedContent = "";
-  if (entry && entry.reviewPath) {
+  if (entry && entry.referencePath) {
     try {
-      const response = await fetch(`./${entry.reviewPath}`);
+      const response = await fetch(`./${entry.referencePath}`);
       if (response.ok) linkedContent = await response.text();
     } catch {
       linkedContent = "";
@@ -867,137 +679,17 @@ async function getAssistantReply(question) {
   return `${contextLine}: راجع المفهوم المحدد من الكتاب المقرر، اذكر المعطيات، واربط الإجابة بخطوة أو دليل واضح داخل مادة ${subject}. إذا كان سؤالك يحتوي تفاصيل إضافية فسأشرحه بدقة أكبر.`;
 }
 
-function renderTrainingResource() {
-  const key = getTrainingResourceKey(activeSubject, activeTab);
-  const resources = getTrainingResources();
-  const entry = resources[key] || {};
-  const fileUrl = entry.localFile || entry.url;
-  const label = tabLabels[activeTab];
-  const questions = activeTab === "ملخصات" ? [] : getTrainingQuestions(activeSubject, activeTab);
-  const summary = getTrainingOverview(activeSubject);
-
-  tabContent.innerHTML = `
-    <div class="training-resource">
-      <div class="training-disclaimer">
-        <strong>محتوى تدريبي للمراجعة</strong>
-        <span>يرجى مطابقته مع الكتاب المقرر والمنهج المعتمد للصف المحدد.</span>
-      </div>
-      ${fileUrl ? `<a class="teacher-file-link training-file" href="${escapeHtml(fileUrl)}" ${entry.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>فتح ملف ${escapeHtml(label)} المرفق</a>` : ""}
-      ${activeTab === "ملخصات" ? `
-        <div class="training-summary">
-          ${summary.map((item, index) => `
-            <article>
-              <span>${index + 1}</span>
-              <p>${escapeHtml(item)}</p>
-            </article>
-          `).join("")}
-        </div>
-      ` : `
-        <div class="training-questions">
-          ${questions.map((item, index) => `
-            <article>
-              <div class="training-question-head"><strong>${escapeHtml(item.title)}</strong><span>${index + 1}</span></div>
-              <p>${escapeHtml(item.question)}</p>
-            </article>
-          `).join("")}
-        </div>
-      `}
-      <details class="teacher-admin training-admin">
-        <summary>إسناد رابط أو ملف PDF لهذه المادة والتبويب</summary>
-        <form class="teacher-admin-form" id="trainingResourceForm">
-          <label>
-            رابط PDF الموثوق
-            <input type="url" name="url" value="${escapeHtml(entry.url || "")}" placeholder="https://example.com/file.pdf" />
-          </label>
-          <label>
-            ملف PDF محلي
-            <input type="file" name="file" accept="application/pdf,.pdf" />
-          </label>
-          <p class="copyright-note">نحترم حقوق النشر: يُسنَد المحتوى فقط إذا كان متاحًا للمشاركة أو للمدرس/الجهة المخولة بنشره.</p>
-          <div class="teacher-admin-actions">
-            <button type="submit" class="teacher-save">حفظ الإسناد</button>
-            ${entry.url || entry.localFile ? '<button type="button" class="teacher-remove" id="removeTrainingResource">حذف الإسناد</button>' : ""}
-          </div>
-        </form>
-      </details>
-    </div>
-  `;
-
-  const form = tabContent.querySelector("#trainingResourceForm");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const formData = new FormData(form);
-    const url = String(formData.get("url") || "").trim();
-    const file = formData.get("file");
-    if (url && !/^https?:\/\//i.test(url)) {
-      window.alert("أدخل رابطاً يبدأ بـ http:// أو https://.");
-      return;
-    }
-
-    let localFile = entry.localFile || "";
-    if (file && file.size > 0) {
-      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-        window.alert("يرجى اختيار ملف PDF فقط.");
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        window.alert("حجم الملف المحلي أكبر من حد التخزين الآمن 2 ميجابايت.");
-        return;
-      }
-      localFile = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error("تعذر قراءة الملف."));
-        reader.readAsDataURL(file);
-      }).catch(() => "");
-      if (!localFile) {
-        window.alert("تعذر حفظ ملف PDF المحلي.");
-        return;
-      }
-    }
-    if (!url && !localFile) {
-      window.alert("أضف رابطاً أو ملف PDF لإسناد هذا المصدر.");
-      return;
-    }
-
-    const next = getTrainingResources();
-    next[key] = { url, localFile };
-    try {
-      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
-    } catch {
-      window.alert("تعذر حفظ الملف المحلي؛ استخدم رابط PDF أو ملفاً أصغر.");
-      return;
-    }
-    renderTrainingResource();
-  });
-
-  const removeButton = tabContent.querySelector("#removeTrainingResource");
-  if (removeButton) {
-    removeButton.addEventListener("click", () => {
-      if (!window.confirm("هل تريد حذف الإسناد لهذا التبويب والمادة؟")) return;
-      const next = getTrainingResources();
-      delete next[key];
-      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
-      renderTrainingResource();
-    });
-  }
-}
-
 function renderTab() {
   if (!activeSubject) return;
   if (activeTab === "ai-assistant") {
     renderAIAssistant();
     return;
   }
-  if (activeTab === "teacher-notes") {
-    renderTeacherNotes();
-    return;
-  }
   if (activeTab === "quiz") {
     renderQuizSelection();
     return;
   }
-  if (["الكتب", "ملخصات", "monthly", "midyear", "ministerial"].includes(activeTab)) {
+  if (activeTab === "الكتب") {
     renderLibraryTab();
     return;
   }
@@ -1231,9 +923,9 @@ function openSubject(index) {
   recordSubjectReview(activeSubject.title);
   dialogTitle.textContent = activeSubject.title;
   dialogCategory.textContent = `${gradeLabel()} • ${activeSubject.category}`;
-  activeTab = "ملخصات";
+  activeTab = "الكتب";
   document.querySelectorAll(".subject-tab").forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.tab === "ملخصات");
+    tab.classList.toggle("active", tab.dataset.tab === "الكتب");
   });
   renderTab();
   subjectDialog.showModal();

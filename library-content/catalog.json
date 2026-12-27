@@ -1,11 +1,7 @@
 {
   "version": 1,
   "tabs": [
-    "الكتب",
-    "ملخصات",
-    "monthly",
-    "midyear",
-    "ministerial"
+    "الكتب"
   ],
   "items": [
     {
@@ -16,13 +12,8 @@
       "subject": "القراءة",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/القراءة/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/القراءة/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/القراءة/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/القراءة/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/القراءة/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/القراءة/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/القراءة/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/القراءة/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -34,13 +25,8 @@
       "subject": "قواعد اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -52,13 +38,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/الرياضيات/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -70,13 +51,8 @@
       "subject": "العلوم",
       "category": "علوم",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/العلوم/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/العلوم/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/العلوم/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/العلوم/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/العلوم/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/العلوم/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/العلوم/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/العلوم/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -88,13 +64,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -106,13 +77,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -124,13 +90,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -142,13 +103,8 @@
       "subject": "القراءة",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/القراءة/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/القراءة/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/القراءة/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/القراءة/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/القراءة/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/القراءة/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/القراءة/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/القراءة/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -160,13 +116,8 @@
       "subject": "قواعد اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -178,13 +129,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -196,13 +142,8 @@
       "subject": "العلوم",
       "category": "علوم",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/العلوم/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/العلوم/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/العلوم/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/العلوم/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/العلوم/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/العلوم/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/العلوم/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/العلوم/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -214,13 +155,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -232,13 +168,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -250,13 +181,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -268,13 +194,8 @@
       "subject": "القراءة",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/القراءة/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/القراءة/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/القراءة/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/القراءة/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/القراءة/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/القراءة/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/القراءة/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/القراءة/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -286,13 +207,8 @@
       "subject": "قواعد اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -304,13 +220,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -322,13 +233,8 @@
       "subject": "العلوم",
       "category": "علوم",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/العلوم/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/العلوم/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/العلوم/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/العلوم/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/العلوم/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/العلوم/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/العلوم/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/العلوم/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -340,13 +246,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -358,13 +259,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -376,13 +272,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -394,13 +285,8 @@
       "subject": "القراءة",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/القراءة/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/القراءة/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/القراءة/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/القراءة/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/القراءة/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/القراءة/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/القراءة/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/القراءة/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -412,13 +298,8 @@
       "subject": "قواعد اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -430,13 +311,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -448,13 +324,8 @@
       "subject": "العلوم",
       "category": "علوم",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/العلوم/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/العلوم/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/العلوم/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/العلوم/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/العلوم/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/العلوم/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/العلوم/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/العلوم/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -466,13 +337,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -484,13 +350,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -502,13 +363,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -520,13 +376,8 @@
       "subject": "القراءة",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/القراءة/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/القراءة/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/القراءة/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/القراءة/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/القراءة/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/القراءة/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/القراءة/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/القراءة/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -538,13 +389,8 @@
       "subject": "قواعد اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -556,13 +402,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -574,13 +415,8 @@
       "subject": "العلوم",
       "category": "علوم",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/العلوم/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/العلوم/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/العلوم/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/العلوم/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/العلوم/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/العلوم/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/العلوم/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/العلوم/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -592,13 +428,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -610,13 +441,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -628,13 +454,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -646,13 +467,8 @@
       "subject": "القراءة",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/القراءة/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/القراءة/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/القراءة/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/القراءة/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/القراءة/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/القراءة/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/القراءة/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/القراءة/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -664,13 +480,8 @@
       "subject": "قواعد اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -682,13 +493,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/الرياضيات/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -700,13 +506,8 @@
       "subject": "العلوم",
       "category": "علوم",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/العلوم/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/العلوم/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/العلوم/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/العلوم/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/العلوم/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/العلوم/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/العلوم/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/العلوم/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -718,13 +519,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -736,13 +532,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -754,13 +545,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -772,13 +558,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -790,13 +571,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -808,13 +584,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -826,13 +597,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/متوسطة/الأول/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/الرياضيات/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -844,13 +610,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -862,13 +623,8 @@
       "subject": "الأحياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الأول/مشترك/الأحياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/الأحياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/الأحياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/الأحياء/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/الأحياء/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/الأحياء/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/الأحياء/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/الأحياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -880,13 +636,8 @@
       "subject": "الكيمياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الأول/مشترك/الكيمياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/الكيمياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/الكيمياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/الكيمياء/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/الكيمياء/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/الكيمياء/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/الكيمياء/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/الكيمياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -898,13 +649,8 @@
       "subject": "الفيزياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الأول/مشترك/الفيزياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/الفيزياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/الفيزياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/الفيزياء/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/الفيزياء/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/الفيزياء/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/الفيزياء/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/الفيزياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -916,13 +662,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/متوسطة/الأول/مشترك/الحاسوب/reference.md",
-      "reviewPath": "library-content/متوسطة/الأول/مشترك/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الأول/مشترك/الحاسوب/reference.md",
-        "ملخصات": "library-content/متوسطة/الأول/مشترك/الحاسوب/review.md",
-        "monthly": "library-content/متوسطة/الأول/مشترك/الحاسوب/review.md",
-        "midyear": "library-content/متوسطة/الأول/مشترك/الحاسوب/review.md",
-        "ministerial": "library-content/متوسطة/الأول/مشترك/الحاسوب/review.md"
+        "books": "library-content/متوسطة/الأول/مشترك/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -934,13 +675,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -952,13 +688,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -970,13 +701,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -988,13 +714,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/الرياضيات/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1006,13 +727,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1024,13 +740,8 @@
       "subject": "الأحياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/الأحياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/الأحياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/الأحياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/الأحياء/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/الأحياء/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/الأحياء/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/الأحياء/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/الأحياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1042,13 +753,8 @@
       "subject": "الكيمياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/الكيمياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/الكيمياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/الكيمياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/الكيمياء/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/الكيمياء/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/الكيمياء/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/الكيمياء/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/الكيمياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1060,13 +766,8 @@
       "subject": "الفيزياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/الفيزياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/الفيزياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/الفيزياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/الفيزياء/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/الفيزياء/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/الفيزياء/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/الفيزياء/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/الفيزياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1078,13 +779,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/متوسطة/الثاني/مشترك/الحاسوب/reference.md",
-      "reviewPath": "library-content/متوسطة/الثاني/مشترك/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثاني/مشترك/الحاسوب/reference.md",
-        "ملخصات": "library-content/متوسطة/الثاني/مشترك/الحاسوب/review.md",
-        "monthly": "library-content/متوسطة/الثاني/مشترك/الحاسوب/review.md",
-        "midyear": "library-content/متوسطة/الثاني/مشترك/الحاسوب/review.md",
-        "ministerial": "library-content/متوسطة/الثاني/مشترك/الحاسوب/review.md"
+        "books": "library-content/متوسطة/الثاني/مشترك/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1096,13 +792,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1114,13 +805,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1132,13 +818,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1150,13 +831,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/الرياضيات/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/الرياضيات/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/الرياضيات/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/الرياضيات/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1168,13 +844,8 @@
       "subject": "الاجتماعيات",
       "category": "إنسانية",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1186,13 +857,8 @@
       "subject": "الأحياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الأحياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/الأحياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/الأحياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/الأحياء/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/الأحياء/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/الأحياء/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/الأحياء/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/الأحياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1204,13 +870,8 @@
       "subject": "الكيمياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الكيمياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/الكيمياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/الكيمياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/الكيمياء/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/الكيمياء/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/الكيمياء/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/الكيمياء/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/الكيمياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1222,13 +883,8 @@
       "subject": "الفيزياء",
       "category": "علوم",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الفيزياء/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/الفيزياء/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/الفيزياء/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/الفيزياء/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/الفيزياء/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/الفيزياء/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/الفيزياء/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/الفيزياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1240,13 +896,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الحاسوب/reference.md",
-      "reviewPath": "library-content/متوسطة/الثالث/مشترك/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/متوسطة/الثالث/مشترك/الحاسوب/reference.md",
-        "ملخصات": "library-content/متوسطة/الثالث/مشترك/الحاسوب/review.md",
-        "monthly": "library-content/متوسطة/الثالث/مشترك/الحاسوب/review.md",
-        "midyear": "library-content/متوسطة/الثالث/مشترك/الحاسوب/review.md",
-        "ministerial": "library-content/متوسطة/الثالث/مشترك/الحاسوب/review.md"
+        "books": "library-content/متوسطة/الثالث/مشترك/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1258,13 +909,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1276,13 +922,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1294,13 +935,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1312,13 +948,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1330,13 +961,8 @@
       "subject": "الفيزياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1348,13 +974,8 @@
       "subject": "الكيمياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1366,13 +987,8 @@
       "subject": "الأحياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1384,13 +1000,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/review.md",
-        "monthly": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/review.md",
-        "midyear": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/review.md"
+        "books": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1402,13 +1013,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1420,13 +1026,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1438,13 +1039,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1456,13 +1052,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1474,13 +1065,8 @@
       "subject": "الفيزياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1492,13 +1078,8 @@
       "subject": "الكيمياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1510,13 +1091,8 @@
       "subject": "الأحياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1528,13 +1104,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/review.md",
-        "monthly": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/review.md",
-        "midyear": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/review.md",
-        "ministerial": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/review.md"
+        "books": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1546,13 +1117,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1564,13 +1130,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1582,13 +1143,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1600,13 +1156,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1618,13 +1169,8 @@
       "subject": "الفيزياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1636,13 +1182,8 @@
       "subject": "الكيمياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1654,13 +1195,8 @@
       "subject": "الأحياء",
       "category": "علوم",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1672,13 +1208,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/reference.md",
-      "reviewPath": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/reference.md",
-        "ملخصات": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/review.md",
-        "monthly": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/review.md",
-        "midyear": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/review.md",
-        "ministerial": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/review.md"
+        "books": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1690,13 +1221,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1708,13 +1234,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1726,13 +1247,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1744,13 +1260,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1762,13 +1273,8 @@
       "subject": "التاريخ",
       "category": "إنسانية",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1780,13 +1286,8 @@
       "subject": "الجغرافية",
       "category": "إنسانية",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1798,13 +1299,8 @@
       "subject": "الاقتصاد",
       "category": "اجتماعية",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1816,13 +1312,8 @@
       "subject": "علم الاجتماع",
       "category": "اجتماعية",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1834,13 +1325,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/review.md"
+        "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1852,13 +1338,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1870,13 +1351,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1888,13 +1364,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1906,13 +1377,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1924,13 +1390,8 @@
       "subject": "التاريخ",
       "category": "إنسانية",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1942,13 +1403,8 @@
       "subject": "الجغرافية",
       "category": "إنسانية",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1960,13 +1416,8 @@
       "subject": "الاقتصاد",
       "category": "اجتماعية",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1978,13 +1429,8 @@
       "subject": "علم الاجتماع",
       "category": "اجتماعية",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -1996,13 +1442,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/review.md",
-        "monthly": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/review.md",
-        "midyear": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/review.md"
+        "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2014,13 +1455,8 @@
       "subject": "التربية الإسلامية",
       "category": "ديني",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2032,13 +1468,8 @@
       "subject": "اللغة العربية",
       "category": "لغة وأدب",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2050,13 +1481,8 @@
       "subject": "اللغة الإنكليزية",
       "category": "لغات",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2068,13 +1494,8 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2086,13 +1507,8 @@
       "subject": "التاريخ",
       "category": "إنسانية",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2104,13 +1520,8 @@
       "subject": "الجغرافية",
       "category": "إنسانية",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2122,13 +1533,8 @@
       "subject": "الاقتصاد",
       "category": "اجتماعية",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2140,13 +1546,8 @@
       "subject": "علم الاجتماع",
       "category": "اجتماعية",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     },
@@ -2158,13 +1559,8 @@
       "subject": "الحاسوب",
       "category": "تقنية",
       "referencePath": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/reference.md",
-      "reviewPath": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/review.md",
       "tabs": {
-        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/reference.md",
-        "ملخصات": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/review.md",
-        "monthly": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/review.md",
-        "midyear": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/review.md",
-        "ministerial": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/review.md"
+        "books": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/reference.md"
       },
       "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة."
     }
