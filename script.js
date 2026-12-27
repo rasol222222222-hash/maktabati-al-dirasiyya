@@ -45,6 +45,7 @@ const dialogTitle = document.querySelector("#dialogTitle");
 const dialogCategory = document.querySelector("#dialogCategory");
 const tabContent = document.querySelector("#tabContent");
 const progressStorageKey = "study-progress-v1";
+const officialBooksStorageKey = "official-books-v1";
 
 let activeSubject = null;
 let activeTab = "الكتب";
@@ -94,6 +95,20 @@ function readProgressData() {
 
 function saveProgressData(data) {
   localStorage.setItem(progressStorageKey, JSON.stringify(data));
+}
+
+function getOfficialBooks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(officialBooksStorageKey) || "{}");
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+function getOfficialBookKey(subject) {
+  const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "";
+  return [stageSelect.value, gradeSelect.value, branch, subject.title].filter(Boolean).join("|");
 }
 
 function getRating(score) {
@@ -506,9 +521,10 @@ async function renderLibraryTab() {
   const entry = getLibraryEntry(activeSubject);
   const pdfPath = entry && entry.pdfPath ? `./${entry.pdfPath}` : "";
   const htmlPath = entry && entry.htmlPath ? `./${entry.htmlPath}` : "";
-  const assignedKey = getTrainingResourceKey(activeSubject, activeTab);
-  const assigned = getTrainingResources()[assignedKey] || {};
-  const viewerUrl = assigned.localFile || assigned.url || pdfPath || htmlPath;
+  const officialKey = getOfficialBookKey(activeSubject);
+  const official = getOfficialBooks()[officialKey] || {};
+  const officialUrl = official.localFile || official.url;
+  const viewerUrl = officialUrl || pdfPath || htmlPath;
   const label = tabLabels[activeTab];
 
   tabContent.innerHTML = `
@@ -519,23 +535,24 @@ async function renderLibraryTab() {
           <span>${escapeHtml(entry ? `${gradeLabel()} — ${activeSubject.title}` : activeSubject.title)}</span>
         </div>
         <div class="library-head-actions">
-          ${pdfPath ? `<a class="resource-download" href="${escapeHtml(pdfPath)}" download>تنزيل PDF</a>` : ""}
-          ${htmlPath ? `<a class="resource-print" href="${escapeHtml(htmlPath)}" target="_blank" rel="noopener noreferrer">طباعة</a>` : ""}
-          <button type="button" class="resource-assign-toggle" id="resourceAssignToggle">إسناد كتاب رسمي</button>
+          ${officialUrl ? `<a class="resource-download" href="${escapeHtml(officialUrl)}" ${official.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>فتح الكتاب الحكومي</a>` : ""}
+          ${pdfPath ? `<a class="resource-download resource-reference" href="${escapeHtml(pdfPath)}" download>تنزيل مرجع PDF</a>` : ""}
+          ${htmlPath ? `<a class="resource-print" href="${escapeHtml(htmlPath)}" target="_blank" rel="noopener noreferrer">طباعة المرجع</a>` : ""}
+          <button type="button" class="resource-assign-toggle" id="resourceAssignToggle">ربط الكتاب الحكومي</button>
         </div>
       </div>
       ${viewerUrl
         ? `<iframe class="library-viewer" title="${escapeHtml(label)}" src="${escapeHtml(viewerUrl)}"></iframe>`
         : `<div class="resource-empty"><strong>لا يوجد محتوى مربوطاً بعد لهذه المادة.</strong><p>استخدم زر الإسناد لإضافة رابط أو ملف PDF محلي.</p></div>`}
       <details class="teacher-admin training-admin resource-assign-panel" id="resourceAssignPanel">
-        <summary>إسناد رابط أو ملف PDF</summary>
-        <form class="teacher-admin-form" id="trainingResourceForm">
-          <label>رابط PDF الموثوق<input type="url" name="url" value="${escapeHtml(assigned.url || "")}" placeholder="https://example.com/file.pdf" /></label>
+        <summary>ربط النسخة الحكومية المعتمدة لسنة 2026-2027</summary>
+        <form class="teacher-admin-form" id="officialBookForm">
+          <label>رابط PDF الحكومي<input type="url" name="url" value="${escapeHtml(official.url || "")}" placeholder="https://example.com/official-book.pdf" /></label>
           <label>ملف PDF محلي<input type="file" name="file" accept="application/pdf,.pdf" /></label>
-          <p class="copyright-note">نحترم حقوق النشر: يُسنَد المحتوى فقط إذا كان متاحاً للمشاركة.</p>
+          <p class="copyright-note">الحالة الحالية: ${officialUrl ? "تم ربط نسخة حكومية أو PDF محلي" : "بانتظار ربط النسخة الرسمية المعتمدة لسنة 2026-2027"}.</p>
           <div class="teacher-admin-actions">
-            <button type="submit" class="teacher-save">حفظ الإسناد</button>
-            ${assigned.url || assigned.localFile ? '<button type="button" class="teacher-remove" id="removeAssignedResource">حذف الإسناد</button>' : ""}
+            <button type="submit" class="teacher-save">حفظ ربط الكتاب</button>
+            ${official.url || official.localFile ? '<button type="button" class="teacher-remove" id="removeOfficialBook">حذف الربط الحكومي</button>' : ""}
           </div>
         </form>
       </details>
@@ -545,8 +562,7 @@ async function renderLibraryTab() {
   tabContent.querySelector("#resourceAssignToggle").addEventListener("click", () => {
     panel.open = !panel.open;
   });
-  const key = getTrainingResourceKey(activeSubject, activeTab);
-  const form = tabContent.querySelector("#trainingResourceForm");
+  const form = tabContent.querySelector("#officialBookForm");
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const formData = new FormData(form);
@@ -556,7 +572,7 @@ async function renderLibraryTab() {
       window.alert("أدخل رابطاً يبدأ بـ http:// أو https://.");
       return;
     }
-    let localFile = assigned.localFile || "";
+    let localFile = official.localFile || "";
     if (file && file.size > 0) {
       if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
         window.alert("يرجى اختيار ملف PDF فقط.");
@@ -581,23 +597,23 @@ async function renderLibraryTab() {
       window.alert("أضف رابطاً أو ملف PDF لإسناد هذا المصدر.");
       return;
     }
-    const next = getTrainingResources();
-    next[key] = { url, localFile };
+    const next = getOfficialBooks();
+    next[officialKey] = { url, localFile, academicYear: "2026-2027", status: "available" };
     try {
-      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
+      localStorage.setItem(officialBooksStorageKey, JSON.stringify(next));
     } catch {
       window.alert("تعذر حفظ الملف المحلي؛ استخدم رابط PDF أو ملفاً أصغر.");
       return;
     }
     renderLibraryTab();
   });
-  const removeButton = tabContent.querySelector("#removeAssignedResource");
+  const removeButton = tabContent.querySelector("#removeOfficialBook");
   if (removeButton) {
     removeButton.addEventListener("click", () => {
-      if (!window.confirm("هل تريد حذف الإسناد لهذا التبويب والمادة؟")) return;
-      const next = getTrainingResources();
-      delete next[key];
-      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
+      if (!window.confirm("هل تريد حذف ربط الكتاب الحكومي لهذه المادة؟")) return;
+      const next = getOfficialBooks();
+      delete next[officialKey];
+      localStorage.setItem(officialBooksStorageKey, JSON.stringify(next));
       renderLibraryTab();
     });
   }

@@ -15,11 +15,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/القراءة/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/القراءة/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/القراءة/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -32,11 +39,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/قواعد-اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -49,11 +63,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -66,11 +87,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/العلوم/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/العلوم/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/العلوم/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -83,11 +111,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -100,11 +135,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -117,11 +159,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/ابتدائية/الأول/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -134,11 +183,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/القراءة/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/القراءة/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/القراءة/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -151,11 +207,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/قواعد-اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -168,11 +231,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -185,11 +255,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/العلوم/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/العلوم/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/العلوم/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -202,11 +279,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -219,11 +303,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -236,11 +327,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/ابتدائية/الثاني/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -253,11 +351,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/القراءة/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/القراءة/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/القراءة/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -270,11 +375,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/قواعد-اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -287,11 +399,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -304,11 +423,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/العلوم/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/العلوم/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/العلوم/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -321,11 +447,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -338,11 +471,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -355,11 +495,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/ابتدائية/الثالث/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -372,11 +519,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/القراءة/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/القراءة/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/القراءة/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -389,11 +543,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/قواعد-اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -406,11 +567,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -423,11 +591,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/العلوم/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/العلوم/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/العلوم/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -440,11 +615,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -457,11 +639,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -474,11 +663,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/ابتدائية/الرابع/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -491,11 +687,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/القراءة/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/القراءة/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/القراءة/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -508,11 +711,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/قواعد-اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -525,11 +735,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -542,11 +759,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/العلوم/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/العلوم/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/العلوم/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -559,11 +783,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -576,11 +807,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -593,11 +831,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/ابتدائية/الخامس/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -610,11 +855,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/القراءة/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/القراءة/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/القراءة/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -627,11 +879,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/قواعد-اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -644,11 +903,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -661,11 +927,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/العلوم/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/العلوم/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/العلوم/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -678,11 +951,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -695,11 +975,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -712,11 +999,18 @@
       "tabs": {
         "books": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/ابتدائية/السادس/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -729,11 +1023,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -746,11 +1047,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -763,11 +1071,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -780,11 +1095,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -797,11 +1119,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -814,11 +1143,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/الأحياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/الأحياء/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/الأحياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -831,11 +1167,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/الكيمياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/الكيمياء/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/الكيمياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -848,11 +1191,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/الفيزياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/الفيزياء/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/الفيزياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -865,11 +1215,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الأول/مشترك/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الأول/مشترك/الحاسوب/reference.html",
       "pdfPath": "library-content/متوسطة/الأول/مشترك/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -882,11 +1239,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -899,11 +1263,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -916,11 +1287,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -933,11 +1311,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -950,11 +1335,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -967,11 +1359,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/الأحياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/الأحياء/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/الأحياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -984,11 +1383,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/الكيمياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/الكيمياء/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/الكيمياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1001,11 +1407,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/الفيزياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/الفيزياء/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/الفيزياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1018,11 +1431,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثاني/مشترك/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثاني/مشترك/الحاسوب/reference.html",
       "pdfPath": "library-content/متوسطة/الثاني/مشترك/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1035,11 +1455,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1052,11 +1479,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1069,11 +1503,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1086,11 +1527,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1103,11 +1551,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/الاجتماعيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1120,11 +1575,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الأحياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/الأحياء/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/الأحياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1137,11 +1599,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الكيمياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/الكيمياء/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/الكيمياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1154,11 +1623,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الفيزياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/الفيزياء/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/الفيزياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1171,11 +1647,18 @@
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/متوسطة/الثالث/مشترك/الحاسوب/reference.html",
       "pdfPath": "library-content/متوسطة/الثالث/مشترك/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1188,11 +1671,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1205,11 +1695,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1222,11 +1719,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1239,11 +1743,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1256,11 +1767,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/الفيزياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1273,11 +1791,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/الكيمياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1290,11 +1815,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/الأحياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1307,11 +1839,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الرابع/علمي/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1324,11 +1863,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1341,11 +1887,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1358,11 +1911,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1375,11 +1935,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1392,11 +1959,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/الفيزياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1409,11 +1983,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/الكيمياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1426,11 +2007,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/الأحياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1443,11 +2031,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/الخامس/علمي/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1460,11 +2055,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1477,11 +2079,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1494,11 +2103,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1511,11 +2127,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1528,11 +2151,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/الفيزياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1545,11 +2175,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/الكيمياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1562,11 +2199,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/الأحياء/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1579,11 +2223,18 @@
       "tabs": {
         "books": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/reference.html",
       "pdfPath": "library-content/إعدادية-علمي/السادس/علمي/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1596,11 +2247,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1613,11 +2271,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1630,11 +2295,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1647,11 +2319,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1664,11 +2343,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/التاريخ/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1681,11 +2367,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الجغرافية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1698,11 +2391,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الاقتصاد/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1715,11 +2415,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/علم-الاجتماع/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1732,11 +2439,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الرابع/أدبي/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1749,11 +2463,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1766,11 +2487,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1783,11 +2511,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1800,11 +2535,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1817,11 +2559,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/التاريخ/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1834,11 +2583,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الجغرافية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1851,11 +2607,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الاقتصاد/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1868,11 +2631,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/علم-الاجتماع/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1885,11 +2655,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/الخامس/أدبي/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1902,11 +2679,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/التربية-الإسلامية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1919,11 +2703,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-العربية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1936,11 +2727,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/اللغة-الإنكليزية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1953,11 +2751,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/الرياضيات/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1970,11 +2775,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/التاريخ/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -1987,11 +2799,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/الجغرافية/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -2004,11 +2823,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/الاقتصاد/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -2021,11 +2847,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/علم-الاجتماع/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     },
     {
       "id": "item-item-item-item",
@@ -2038,11 +2871,18 @@
       "tabs": {
         "books": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/reference.md"
       },
-      "curriculumMatchNotice": "مطابق للبنية العامة المعروضة في التطبيق؛ راجع نسخة الكتاب المقرر للفصل والسنة المعتمدة.",
+      "curriculumMatchNotice": "مرجع مطبوع داخلي؛ النسخة الحكومية المعتمدة لسنة 2026-2027 يمكن ربطها لاحقاً من زر ربط الكتاب الحكومي.",
       "htmlPath": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/reference.html",
       "pdfPath": "library-content/إعدادية-أدبي/السادس/أدبي/الحاسوب/reference.pdf",
       "bookType": "مرجع دراسي محرر قابل للطباعة",
-      "officialPdfAssignable": true
+      "officialPdfAssignable": true,
+      "officialBook": {
+        "academicYear": "2026-2027",
+        "status": "awaiting_official_source",
+        "sourceUrl": "",
+        "localPdfPath": "",
+        "governmentAgency": "وزارة التربية العراقية"
+      }
     }
   ]
 }
