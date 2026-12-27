@@ -497,7 +497,14 @@ main { overflow: hidden; }
   background: var(--surface);
   border: 1px solid var(--line);
 }
-.quiz-next, .quiz-restart {
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+.quiz-next, .quiz-prev, .quiz-restart {
   min-width: 150px;
   height: 48px;
   border: 0;
@@ -507,11 +514,15 @@ main { overflow: hidden; }
   font-family: inherit;
   font-weight: 800;
   cursor: pointer;
-  margin-top: 18px;
-  margin-inline-start: auto;
-  display: block;
 }
-.quiz-next:disabled { opacity: .45; cursor: not-allowed; }
+.quiz-next { margin-inline-start: auto; }
+.quiz-prev {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.quiz-next:disabled, .quiz-prev:disabled { opacity: .45; cursor: not-allowed; }
+.quiz-restart { display: block; margin: 18px auto 0; }
 
 .quiz-result { text-align: center; }
 .score-ring {
