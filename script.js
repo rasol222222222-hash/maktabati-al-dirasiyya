@@ -504,10 +504,11 @@ function getLibraryEntry(subject) {
 async function renderLibraryTab() {
   await loadLibraryCatalog();
   const entry = getLibraryEntry(activeSubject);
-  const markdownPath = entry && entry.referencePath ? entry.referencePath : "";
+  const pdfPath = entry && entry.pdfPath ? `./${entry.pdfPath}` : "";
+  const htmlPath = entry && entry.htmlPath ? `./${entry.htmlPath}` : "";
   const assignedKey = getTrainingResourceKey(activeSubject, activeTab);
   const assigned = getTrainingResources()[assignedKey] || {};
-  const viewerUrl = assigned.localFile || assigned.url || (markdownPath ? `./${markdownPath}` : "");
+  const viewerUrl = assigned.localFile || assigned.url || pdfPath || htmlPath;
   const label = tabLabels[activeTab];
 
   tabContent.innerHTML = `
@@ -517,7 +518,11 @@ async function renderLibraryTab() {
           <strong>${escapeHtml(label)}</strong>
           <span>${escapeHtml(entry ? `${gradeLabel()} — ${activeSubject.title}` : activeSubject.title)}</span>
         </div>
-        <button type="button" class="resource-assign-toggle" id="resourceAssignToggle">إسناد ملف أو رابط</button>
+        <div class="library-head-actions">
+          ${pdfPath ? `<a class="resource-download" href="${escapeHtml(pdfPath)}" download>تنزيل PDF</a>` : ""}
+          ${htmlPath ? `<a class="resource-print" href="${escapeHtml(htmlPath)}" target="_blank" rel="noopener noreferrer">طباعة</a>` : ""}
+          <button type="button" class="resource-assign-toggle" id="resourceAssignToggle">إسناد كتاب رسمي</button>
+        </div>
       </div>
       ${viewerUrl
         ? `<iframe class="library-viewer" title="${escapeHtml(label)}" src="${escapeHtml(viewerUrl)}"></iframe>`

@@ -472,6 +472,24 @@ main { overflow: hidden; }
   padding: 0 12px;
   cursor: pointer;
 }
+.library-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.resource-download, .resource-print {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0 12px;
+}
+.resource-download { background: var(--primary); color: white; }
+.resource-print { border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .library-viewer {
   width: 100%;
   height: 520px;
