@@ -348,20 +348,18 @@ main { overflow: hidden; }
 }
 
 .book-shelf {
-  padding: 30px 38px 0;
+  padding: 28px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 22px;
   box-shadow: var(--shadow);
-  overflow-x: auto;
 }
 .shelf-row {
-  min-height: 235px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: clamp(10px, 2vw, 24px);
-  padding: 10px 8px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  align-items: end;
+  justify-items: center;
+  gap: 20px 14px;
 }
 .shelf-book {
   --i: 0;
@@ -400,7 +398,7 @@ main { overflow: hidden; }
   border-radius: 3px;
   background: linear-gradient(#b58a5a, #8f653a);
   box-shadow: 0 14px 20px rgba(75,50,25,.16);
-  margin: 0 -38px;
+  margin: 24px -28px -28px;
 }
 
 .subject-dialog {
@@ -453,6 +451,15 @@ main { overflow: hidden; }
 .subject-tab.active { background: var(--primary-soft); color: var(--primary); }
 .tab-content { padding: 18px 26px 26px; }
 .resource-list { display: grid; gap: 8px; }
+.resource-empty {
+  padding: 28px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  text-align: center;
+}
+.resource-empty strong { color: var(--text); }
+.resource-empty p { max-width: 560px; margin: 8px auto 0; color: var(--muted); line-height: 1.8; }
 .resource-item {
   width: 100%;
   min-height: 68px;
@@ -485,6 +492,7 @@ main { overflow: hidden; }
 .resource-arrow { color: var(--primary); font-size: 18px; }
 
 .quiz { min-height: 330px; }
+.quiz-disclaimer { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 .quiz-progress-head {
   display: flex;
   justify-content: space-between;
@@ -670,9 +678,10 @@ footer { border-top: 1px solid var(--line); text-align: center; color: var(--mut
   .academic-filters select { height: 48px; }
   .reading-modes { max-width: 190px; }
   .mode-button { padding: 0 7px; }
-  .book-shelf { padding: 20px 18px 0; }
-  .shelf-row { justify-content: flex-start; }
-  .shelf-board { margin: 0 -18px; }
+  .book-shelf { padding: 18px; }
+  .shelf-row { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px 8px; }
+  .shelf-book { width: 120px; }
+  .shelf-board { margin: 22px -18px -18px; }
   .subject-tabs { padding-inline: 16px; }
   .tab-content { padding-inline: 16px; }
   .dialog-head { padding-inline: 16px; }

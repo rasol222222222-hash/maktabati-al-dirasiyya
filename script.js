@@ -5,6 +5,13 @@ const gradeSets = {
   "إعدادية أدبي": ["الرابع", "الخامس", "السادس"]
 };
 
+const curriculum = {
+  ابتدائية: ["القراءة", "قواعد اللغة العربية", "الرياضيات", "العلوم", "التربية الإسلامية", "الاجتماعيات", "اللغة الإنكليزية"],
+  متوسطة: ["التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "الاجتماعيات", "الأحياء", "الكيمياء", "الفيزياء", "الحاسوب"],
+  "إعدادية علمي": ["التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "الفيزياء", "الكيمياء", "الأحياء", "الحاسوب"],
+  "إعدادية أدبي": ["التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "التاريخ", "الجغرافية", "الاقتصاد", "علم الاجتماع", "الحاسوب"]
+};
+
 const subjects = [
   { title: "القراءة", category: "لغة وأدب", color: "red", icon: "قرأ" },
   { title: "قواعد اللغة العربية", category: "لغة وأدب", color: "red", icon: "نحو" },
@@ -192,14 +199,12 @@ function subjectMatches(subject) {
 }
 
 function renderShelf() {
-  const catalogs = {
-    ابتدائية: ["القراءة", "قواعد اللغة العربية", "الرياضيات", "العلوم", "التربية الإسلامية", "الاجتماعيات", "اللغة الإنكليزية"],
-    متوسطة: ["التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "الاجتماعيات", "الأحياء", "الكيمياء", "الفيزياء", "الحاسوب"],
-    "إعدادية علمي": ["التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "الفيزياء", "الكيمياء", "الأحياء", ...(["الرابع", "الخامس"].includes(gradeSelect.value) ? ["الحاسوب"] : [])],
-    "إعدادية أدبي": ["التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "التاريخ", "الجغرافية", "الاقتصاد", ...(["الرابع", "الخامس"].includes(gradeSelect.value) ? ["علم الاجتماع", "الحاسوب"] : [])]
-  };
-  let visible = catalogs[stageSelect.value].map((title) => subjects.find((subject) => subject.title === title)).filter(Boolean);
-  visible = visible.filter(subjectMatches);
+  let catalog = curriculum[stageSelect.value];
+  if (stageSelect.value.startsWith("إعدادية") && gradeSelect.value === "السادس") {
+    catalog = catalog.filter((title) => title !== "الحاسوب" && title !== "علم الاجتماع");
+  }
+  const visible = catalog.map((title) => subjects.find((subject) => subject.title === title)).filter(Boolean)
+    .filter(subjectMatches);
 
   shelfTitle.textContent = `مكتبة ${gradeLabel()}`;
   resultCount.textContent = `${visible.length} ${visible.length === 1 ? "مادة" : "مواد"}`;
@@ -451,30 +456,30 @@ function renderTab() {
     return;
   }
   const label = tabLabels[activeTab];
-  const sampleCount = activeTab === "ملخصات" ? 3 : activeTab === "ministerial" ? 5 : 4;
   tabContent.innerHTML = `
-    <div class="resource-list">
-      ${Array.from({ length: sampleCount }, (_, index) => `
-        <button type="button" class="resource-item">
-          <span class="resource-number">${index + 1}</span>
-          <span>
-            <strong>${label} ${index + 1}</strong>
-            <small>${gradeLabel()} • ${activeSubject.title}</small>
-          </span>
-          <span class="resource-arrow">←</span>
-        </button>
-      `).join("")}
+    <div class="resource-empty">
+      <strong>${label} — ${activeSubject.title}</strong>
+      <p>${gradeLabel()}. لا توجد مواد موثّقة مضافة لهذه المادة والصف بعد. لن نعرض ملفات أو أسئلة تجريبية على أنها من المنهج العراقي.</p>
     </div>
   `;
 }
 
 function getQuizQuestions() {
-  return quizSets[activeSubject.title] || quizSets["العلوم"];
+  return quizSets[activeSubject.title] || [];
 }
 
 function startQuiz() {
   quizIndex = 0;
   quizAnswers = [];
+  if (getQuizQuestions().length === 0) {
+    tabContent.innerHTML = `
+      <div class="resource-empty">
+        <strong>لا يتوفر اختبار موثّق لمادة ${activeSubject.title}.</strong>
+        <p>لم يبدأ اختبار حتى لا تُسجّل درجة مبنية على أسئلة مادة أخرى.</p>
+      </div>
+    `;
+    return;
+  }
   renderQuizQuestion();
 }
 
@@ -485,6 +490,7 @@ function renderQuizQuestion() {
   const savedAnswer = quizAnswers[quizIndex];
   tabContent.innerHTML = `
     <div class="quiz">
+      <p class="quiz-disclaimer">اختبار تدريبي عام لمادة ${activeSubject.title}، وليس أسئلة رسمية أو خاصة بمنهج صف محدد.</p>
       <div class="quiz-progress-head">
         <span>السؤال ${quizIndex + 1} من ${questions.length}</span>
         <strong>${Math.round(progress)}%</strong>
@@ -559,6 +565,7 @@ function renderQuizResult() {
       </div>
       <p class="rating">${rating}</p>
       <p class="score-summary">أجبت بشكل صحيح على ${correctCount} من ${questions.length} أسئلة</p>
+      <p class="quiz-disclaimer">هذه نتيجة تدريبية عامة، وليست تقييمًا وزاريًا أو خاصًا بصف محدد.</p>
       <div class="answer-review">
         ${questions.map((question, index) => {
           const correct = quizAnswers[index] === question[2];
