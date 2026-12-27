@@ -573,6 +573,57 @@ body.dark .availability.soon { background: #604a20; color: #f1d18b; }
 .teacher-save { background: var(--primary); color: white; }
 .teacher-remove { background: transparent; border: 1px solid #d35c5c; color: #d35c5c; }
 
+.training-resource { display: grid; gap: 12px; }
+.training-disclaimer {
+  display: grid;
+  gap: 4px;
+  border: 1px solid #efc86c;
+  border-radius: 12px;
+  background: #fff8df;
+  color: #76530d;
+  padding: 12px 14px;
+  line-height: 1.7;
+}
+.training-disclaimer strong { font-size: 14px; }
+.training-disclaimer span { font-size: 13px; }
+body.dark .training-disclaimer { border-color: #75623d; background: #4a4028; color: #f4dda5; }
+.training-file { margin-top: 0; width: fit-content; }
+.training-summary, .training-questions { display: grid; gap: 8px; }
+.training-summary article, .training-questions article {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 10px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 11px;
+}
+.training-summary article > span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--primary);
+  color: white;
+  font-weight: 800;
+}
+.training-summary p, .training-questions p { margin: 5px 0 0; line-height: 1.75; }
+.training-questions article { grid-template-columns: 1fr; }
+.training-question-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.training-question-head span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+}
+.training-admin { margin-top: 4px; }
+
 .quiz { min-height: 330px; }
 .quiz-disclaimer { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 .quiz-progress-head {

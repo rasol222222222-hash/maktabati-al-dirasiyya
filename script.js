@@ -451,6 +451,7 @@ let quizIndex = 0;
 let quizAnswers = [];
 
 const teacherNotesStorageKey = "teacher-notes-v1";
+const trainingResourcesStorageKey = "training-resources-v1";
 
 function escapeHtml(value) {
   return String(value)
@@ -478,6 +479,20 @@ function getTeacherNotes() {
 
 function saveTeacherNotes(notes) {
   localStorage.setItem(teacherNotesStorageKey, JSON.stringify(notes));
+}
+
+function getTrainingResourceKey(subject, tab) {
+  const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "";
+  return [stageSelect.value, gradeSelect.value, branch, subject.title, tab].filter(Boolean).join("|");
+}
+
+function getTrainingResources() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(trainingResourcesStorageKey) || "{}");
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
 }
 
 function getAcademicYear() {
@@ -614,6 +629,155 @@ function renderTeacherNotes() {
   }
 }
 
+function getTrainingOverview(subject) {
+  return [
+    `الهدف العام: تعرّف المفاهيم الأساسية في مادة ${subject.title} وربطها بأمثلة من الكتاب المقرر.`,
+    `المراجعة الذهنية: راجع المصطلحات والقواعد والقوانين، ثم دوّن تعريفًا مختصرًا لكل عنصر من دون نسخ النص حرفيًا.`,
+    `التطبيق: حل مثال واحد أو سؤالًا واحدًا بعد كل محور، وتحقق من الخطوات والإجابة بمصادر الكتاب المعتمد.`,
+    `الخلاصة: أعد صياغة الدرس في 3 نقاط، وحدد سؤالًا لم يوضح لك واستفسر عنه قبل الاختبار.`,
+  ];
+}
+
+function getTrainingQuestions(subject, tab) {
+  const prefixes = {
+    monthly: ["سؤال شهري 1", "سؤال شهري 2", "سؤال شهري 3", "سؤال شهري 4", "سؤال شهري 5", "سؤال شهري 6"],
+    midyear: ["سؤال نصف السنة 1", "سؤال نصف السنة 2", "سؤال نصف السنة 3", "سؤال نصف السنة 4", "سؤال نصف السنة 5", "سؤال نصف السنة 6", "سؤال نصف السنة 7", "سؤال نصف السنة 8"],
+    ministerial: ["سؤال وزاري تدريبي 1", "سؤال وزاري تدريبي 2", "سؤال وزاري تدريبي 3", "سؤال وزاري تدريبي 4", "سؤال وزاري تدريبي 5", "سؤال وزاري تدريبي 6", "سؤال وزاري تدريبي 7", "سؤال وزاري تدريبي 8", "سؤال وزاري تدريبي 9", "سؤال وزاري تدريبي 10"]
+  };
+  const prompts = [
+    `اذكر فكرة رئيسية تعلمتها في مادة ${subject.title}.`,
+    `وضح مصطلحًا أساسيًا من الوحدات التي تمثلها مادة ${subject.title}.`,
+    `قارن بين مفهومين مرتبطين بمادة ${subject.title}.`,
+    `استخرج معلومة من مثال مأخوذ من الكتاب المقرر واربطها بالقانون أو التعريف المناسب.`,
+    `طبق قاعدة أو مفهومًا من مادة ${subject.title} على موقف بسيط.`,
+    `فسر السبب وراء النتيجة التي حصلت عليها عند حل تمرين تدريبي.`,
+    `رتب خطوات الحل أو الشرح في مادة ${subject.title}.`,
+    `صحح خطأ شائعًا يمكن أن يحدث أثناء مراجعة المادة.`,
+    `لخص فقرة قصيرة بمفرداتك مع الحفاظ على المعنى.`,
+    `اكتب استنتاجًا نهائيًا يدعم الإجابة بأدلة من الكتاب المقرر.`,
+  ];
+  return prefixes[tab].map((title, index) => ({
+    title,
+    question: prompts[index % prompts.length]
+  }));
+}
+
+function renderTrainingResource() {
+  const key = getTrainingResourceKey(activeSubject, activeTab);
+  const resources = getTrainingResources();
+  const entry = resources[key] || {};
+  const fileUrl = entry.localFile || entry.url;
+  const label = tabLabels[activeTab];
+  const questions = activeTab === "ملخصات" ? [] : getTrainingQuestions(activeSubject, activeTab);
+  const summary = getTrainingOverview(activeSubject);
+
+  tabContent.innerHTML = `
+    <div class="training-resource">
+      <div class="training-disclaimer">
+        <strong>محتوى تدريبي للمراجعة</strong>
+        <span>يرجى مطابقته مع الكتاب المقرر والمنهج المعتمد للصف المحدد.</span>
+      </div>
+      ${fileUrl ? `<a class="teacher-file-link training-file" href="${escapeHtml(fileUrl)}" ${entry.url ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>فتح ملف ${escapeHtml(label)} المرفق</a>` : ""}
+      ${activeTab === "ملخصات" ? `
+        <div class="training-summary">
+          ${summary.map((item, index) => `
+            <article>
+              <span>${index + 1}</span>
+              <p>${escapeHtml(item)}</p>
+            </article>
+          `).join("")}
+        </div>
+      ` : `
+        <div class="training-questions">
+          ${questions.map((item, index) => `
+            <article>
+              <div class="training-question-head"><strong>${escapeHtml(item.title)}</strong><span>${index + 1}</span></div>
+              <p>${escapeHtml(item.question)}</p>
+            </article>
+          `).join("")}
+        </div>
+      `}
+      <details class="teacher-admin training-admin">
+        <summary>إسناد رابط أو ملف PDF لهذه المادة والتبويب</summary>
+        <form class="teacher-admin-form" id="trainingResourceForm">
+          <label>
+            رابط PDF الموثوق
+            <input type="url" name="url" value="${escapeHtml(entry.url || "")}" placeholder="https://example.com/file.pdf" />
+          </label>
+          <label>
+            ملف PDF محلي
+            <input type="file" name="file" accept="application/pdf,.pdf" />
+          </label>
+          <p class="copyright-note">نحترم حقوق النشر: يُسنَد المحتوى فقط إذا كان متاحًا للمشاركة أو للمدرس/الجهة المخولة بنشره.</p>
+          <div class="teacher-admin-actions">
+            <button type="submit" class="teacher-save">حفظ الإسناد</button>
+            ${entry.url || entry.localFile ? '<button type="button" class="teacher-remove" id="removeTrainingResource">حذف الإسناد</button>' : ""}
+          </div>
+        </form>
+      </details>
+    </div>
+  `;
+
+  const form = tabContent.querySelector("#trainingResourceForm");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const url = String(formData.get("url") || "").trim();
+    const file = formData.get("file");
+    if (url && !/^https?:\/\//i.test(url)) {
+      window.alert("أدخل رابطاً يبدأ بـ http:// أو https://.");
+      return;
+    }
+
+    let localFile = entry.localFile || "";
+    if (file && file.size > 0) {
+      if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+        window.alert("يرجى اختيار ملف PDF فقط.");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        window.alert("حجم الملف المحلي أكبر من حد التخزين الآمن 2 ميجابايت.");
+        return;
+      }
+      localFile = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف."));
+        reader.readAsDataURL(file);
+      }).catch(() => "");
+      if (!localFile) {
+        window.alert("تعذر حفظ ملف PDF المحلي.");
+        return;
+      }
+    }
+    if (!url && !localFile) {
+      window.alert("أضف رابطاً أو ملف PDF لإسناد هذا المصدر.");
+      return;
+    }
+
+    const next = getTrainingResources();
+    next[key] = { url, localFile };
+    try {
+      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
+    } catch {
+      window.alert("تعذر حفظ الملف المحلي؛ استخدم رابط PDF أو ملفاً أصغر.");
+      return;
+    }
+    renderTrainingResource();
+  });
+
+  const removeButton = tabContent.querySelector("#removeTrainingResource");
+  if (removeButton) {
+    removeButton.addEventListener("click", () => {
+      if (!window.confirm("هل تريد حذف الإسناد لهذا التبويب والمادة؟")) return;
+      const next = getTrainingResources();
+      delete next[key];
+      localStorage.setItem(trainingResourcesStorageKey, JSON.stringify(next));
+      renderTrainingResource();
+    });
+  }
+}
+
 function renderTab() {
   if (!activeSubject) return;
   if (activeTab === "teacher-notes") {
@@ -624,17 +788,25 @@ function renderTab() {
     startQuiz();
     return;
   }
-  const label = tabLabels[activeTab];
-  tabContent.innerHTML = `
-    <div class="resource-empty">
-      <strong>${label} — ${activeSubject.title}</strong>
-      <p>${gradeLabel()}. لا توجد مواد موثّقة مضافة لهذه المادة والصف بعد. لن نعرض ملفات أو أسئلة تجريبية على أنها من المنهج العراقي.</p>
-    </div>
-  `;
+  renderTrainingResource();
 }
 
 function getQuizQuestions() {
-  return quizSets[activeSubject.title] || [];
+  if (quizSets[activeSubject.title]) return quizSets[activeSubject.title];
+  const subject = activeSubject.title;
+  const concepts = [
+    ["ما الخطوة الأولى عند بدء مراجعة " + subject + "؟", ["تحديد هدف ومراجعة المصطلحات", "تخمين الإجابة", "تجاوز الدرس", "النظر دون حل"], 0],
+    ["كيف نتحقق من فهم مفهوم في " + subject + "؟", ["حله في مثال بسيط", "حفظ الاسم فقط", "تجاهل الخطوات", "نسخ النص دون مراجعة"], 0],
+    ["أي مصدر تستخدمه للمطابقة النهائية؟", ["الكتاب المقرر المعتمد", "موقع عشوائي", "خاطبًا غير موثق", "لا مصدر"], 0],
+    ["ماذا تفعل عند وجود مصطلح غير واضح؟", ["تدوين تعريفه والرجوع للكتاب", "إهماله", "استبداله بغيره", "تغيير الموضوع"], 0],
+    ["ما فائدة حل أسئلة تطبيقية؟", ["ربط الفكرة بالممارسة", "إضاعة الوقت فقط", "تجميد الفهم", "تغيير المنهج"], 0],
+    ["الخطوة الجيدة عند مراجعة شرح طويل هي:", ["تلخيص الأفكار الرئيسية", "حفظ كل كلمة عشوائيا", "تخطي العناوين", "تجنب الأمثلة"], 0],
+    ["إذا حصلت على إجابة خاطئة، فعليك:", ["مراجعة الخطأ وإعادة الحل", "تكرار الخطأ", "تجاهل السبب", "تغيير المادة"], 0],
+    ["أي طريقة تساعد على تثبيت الدرس؟", ["التطبيق المتكرر والتقويم الذاتي", "المراجعة مرة واحدة فقط", "الضغط في اللحظة الأخيرة", "عدم مراجعة الملاحظات"], 0],
+    ["لتحضير الاختبار، من الأفضل:", ["تقسيم المحتوى على أيام", "مراجعة كل شيء دفعة واحدة", "تجاهل الجدول", "دراسة مسألة واحدة فقط"], 0],
+    ["الخلاصة الجيدة لمادة " + subject + " تحتوي:", ["المفاهيم والدليل وتطبيق المثال", "إجابة عشوائية فقط", "عنوانًا بلا شرح", "الغياب عن المراجع"], 0]
+  ];
+  return concepts;
 }
 
 function startQuiz() {
