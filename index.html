@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>مكتبتي الدراسية</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%232563eb%22/><path d=%22M22 28h24v52H22zm32 0h24v52H54z%22 fill=%22white%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21.5v-16Z"/></svg>
+        </span>
+        <span>مكتبتي الدراسية</span>
+      </a>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a class="active" href="#">الرئيسية</a>
+        <a href="#resources">المواد</a>
+        <a href="#categories">التصنيفات</a>
+      </nav>
+
+      <button class="icon-button" type="button" aria-label="الوضع الليلي" id="themeButton">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">مكتبة معرفية متكاملة</p>
+          <h1>تعلم بسهولة،<br /><span>وابحث بذكاء.</span></h1>
+          <p class="hero-text">كل ما تحتاجه من كتب ومحاضرات ومراجع في مكان واحد، مصنفة ومهيأة لتسهيل رحلتك الدراسية.</p>
+          <a class="primary-button" href="#resources">تصفح المكتبة <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="book-stack">
+            <div class="book book-one"><span>المواد الإنسانية</span></div>
+            <div class="book book-two"><span>العلوم</span></div>
+            <div class="book book-three"><span>الرياضيات</span></div>
+          </div>
+          <div class="pencil"><span></span></div>
+          <div class="spark spark-one"></div>
+          <div class="spark spark-two"></div>
+        </div>
+      </section>
+
+      <section class="tools" id="categories" aria-label="التصنيفات والبحث">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="ابحث عن كتاب، مادة أو موضوع..." autocomplete="off" />
+        </label>
+        <div class="filters" id="filters" aria-label="تصفية التصنيفات"></div>
+      </section>
+
+      <section class="resources" id="resources">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">المواد الدراسية</p>
+            <h2>أحدث المراجع والكتب</h2>
+          </div>
+          <span id="resultCount" class="result-count"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <p>لا توجد نتائج مطابقة للبحث.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>مكتبتي الدراسية — مساحة تعلّم تنمو معك.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
