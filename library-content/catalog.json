@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "tabs": [
     "الكتب"
   ],
@@ -1524,6 +1524,7 @@
       "subject": "الرياضيات",
       "category": "رياضيات",
       "referencePath": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.md",
+      "textbookSourcePath": "books/intermediate-3/math/chapter-2.json",
       "tabs": {
         "books": "library-content/متوسطة/الثالث/مشترك/الرياضيات/reference.md"
       },

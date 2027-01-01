@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stage": "متوسطة",
+  "grade": "الثالث",
+  "branch": "مشترك",
+  "subject": "الرياضيات",
+  "chapterNumber": 2,
+  "chapterTitle": "",
+  "textbook": {
+    "title": "",
+    "edition": "",
+    "sourceUrl": ""
+  },
+  "pages": [
+    {
+      "number": null,
+      "text": ""
+    }
+  ]
+}

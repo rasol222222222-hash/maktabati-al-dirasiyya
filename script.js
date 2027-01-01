@@ -47,7 +47,6 @@ const tabContent = document.querySelector("#tabContent");
 const progressStorageKey = "study-progress-v1";
 const officialBooksStorageKey = "official-books-v1";
 const questionHistoryStorageKey = "textbook-question-history-v2";
-const minimumQuestionsPerChapter = 30;
 const maximumQuestionsPerQuiz = 36;
 
 let activeSubject = null;
@@ -62,7 +61,7 @@ let quizExhaustedChapters = [];
 async function loadLibraryCatalog() {
   if (libraryCatalog) return libraryCatalog;
   try {
-    const response = await fetch("./library-content/catalog.json?v=20270101.4");
+    const response = await fetch("./library-content/catalog.json?v=20270101.6");
     if (!response.ok) throw new Error("تعذر تحميل فهرس المكتبة.");
     const data = await response.json();
     libraryCatalog = data && Array.isArray(data.items) ? data : { items: [] };
@@ -447,43 +446,57 @@ function renderAIAssistant() {
 async function loadSourceDocument() {
   await loadLibraryCatalog();
   const entry = getLibraryEntry(activeSubject);
-  if (!entry || !entry.referencePath) return { entry, text: "", chapters: [] };
-  try {
-    const response = await fetch(`./${entry.referencePath}`);
-    if (!response.ok) throw new Error("missing");
-    const text = await response.text();
-    return { entry, text, chapters: parseSourceChapters(text) };
-  } catch {
-    return { entry, text: "", chapters: [] };
+  if (!entry) return { entry, text: "", chapters: [] };
+  if (!entry.textbookSourcePath) {
+    return {
+      entry,
+      text: "",
+      chapters: [],
+      error: "لا يوجد نص كتاب فعلي مربوط لهذه المادة والصف؛ لم يُستخدم المرجع الداخلي بديلاً عن الكتاب."
+    };
   }
-}
+  try {
+    const response = await fetch(`./${entry.textbookSourcePath}?v=20270101.6`);
+    if (!response.ok) throw new Error("تعذر تحميل ملف نص الكتاب المحدد.");
+    const data = await response.json();
+    const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "مشترك";
+    if (data.stage !== stageSelect.value || data.grade !== gradeSelect.value ||
+        data.branch !== branch || data.subject !== activeSubject.title) {
+      return { entry, text: "", chapters: [], error: "سياق ملف الكتاب لا يطابق المرحلة أو الصف أو الفرع أو المادة المحددة." };
+    }
 
-function parseSourceChapters(text) {
-  const chapters = [];
-  const matches = [...text.matchAll(/^##\s+الفصل\s*(\d+)\s*[:：]?\s*(.+)$/gm)];
-  matches.forEach((match, index) => {
-    const start = match.index + match[0].length;
-    const end = index + 1 < matches.length ? matches[index + 1].index : text.length;
-    const body = text.slice(start, end);
-    const facts = body
-      .split("\n")
-      .map((line) => line.replace(/^[>\s]*[-*]\s*/, "").replace(/^\d+\.\s*/, "").trim())
-      .filter((line) =>
-        line &&
-        !/^#{1,6}\s/.test(line) &&
-        !/^(المرحلة|الصف|الفرع|أهداف|خطة|شرح مبسط|مثال تدريبي|أسئلة تحقق)/.test(line) &&
-        line.length >= 12 &&
-        !line.includes("ارجع للكتاب المقرر") &&
-        !isTemplateText(line)
-      );
-    const pageMatch = body.match(/(?:صفحة|ص\.)\s*(\d+)/);
-    chapters.push({ number: match[1], title: match[2].trim(), page: pageMatch ? pageMatch[1] : "", facts });
-  });
-  return chapters;
-}
-
-function isTemplateText(line) {
-  return /تعريف تعليمي عام|استخرج المصطلحات من الكتاب|اكتب رابطًا سببيًا|ابدأ بتحديد فكرة الفصل الأساسية|ينبغي أن يكون الشرح مقترنًا|اقرأ السؤال وحدد المطلوب|استخرج المعطيات أو المفاهيم المرتبطة|طبّق قاعدة الفصل أو التعريف المناسب|راجع النتيجة وصياغتها|مفهوم \d+:|المفاهيم الأساسية في محور|ربط المفهوم بتعريف ومثال مناسبين|تطبيق ما تعلمته في سؤال قصير|ارجع للكتاب المقرر واكتب رقم الصفحة/.test(line);
+    const pages = Array.isArray(data.pages) ? data.pages : [];
+    const facts = [];
+    const factPages = [];
+    for (const page of pages) {
+      if (!page || typeof page.text !== "string") continue;
+      const pageFacts = page.text
+        .split(/(?<=[.!?؟؛])\s+|\n+/)
+        .map((fact) => fact.trim())
+        .filter((fact) => fact.length >= 12);
+      for (const fact of pageFacts) {
+        facts.push(fact);
+        factPages.push(page.number == null ? "" : String(page.number));
+      }
+    }
+    const chapterNumber = String(data.chapterNumber);
+    const chapterTitle = typeof data.chapterTitle === "string" && data.chapterTitle.trim()
+      ? data.chapterTitle.trim()
+      : "عنوان الفصل غير محدد";
+    return {
+      entry,
+      text: facts.join("\n"),
+      chapters: [{
+        number: chapterNumber,
+        title: chapterTitle,
+        page: "",
+        facts,
+        factPages
+      }]
+    };
+  } catch (error) {
+    return { entry, text: "", chapters: [], error: error.message };
+  }
 }
 
 function getQuestionHistory() {
@@ -513,24 +526,23 @@ function makeChapterQuestionBank(chapter) {
   const bank = [];
 
   chapter.facts.forEach((fact, factIndex) => {
-    const words = [...fact.matchAll(/[\p{L}\p{N}]{4,}/gu)].map((match) => match[0]);
-    if (words.length < 2) return;
-    const tokenIndex = factIndex % words.length;
-    const word = words[tokenIndex];
-    const distractors = availableWords.filter((item) => item !== word);
-    if (distractors.length < 3) return;
-    const start = factIndex % Math.max(1, distractors.length - 2);
-    const options = shuffle([word, ...distractors.slice(start, start + 3)]);
-    if (options.length !== 4) return;
-    const stem = fact.replace(word, "ــــــــ");
-    const question = `أكمل العبارة المنقولة من الفصل ${chapter.number} «${chapter.title}»:\n${stem}`;
-    bank.push({
-      id: makeQuestionId(chapter, fact, tokenIndex),
-      chapterNumber: chapter.number,
-      prompt: question,
-      options,
-      correctIndex: options.indexOf(word),
-      reference: `الفصل ${chapter.number}: ${chapter.title}${chapter.page ? `، الصفحة ${chapter.page}` : ""}`
+    const words = [...new Set([...fact.matchAll(/[\p{L}\p{N}]{4,}/gu)].map((match) => match[0]))];
+    words.forEach((word, tokenIndex) => {
+      const distractors = availableWords.filter((item) => item !== word);
+      if (distractors.length < 3) return;
+      const options = shuffle([word, ...distractors.slice(tokenIndex % Math.max(1, distractors.length - 2),
+        tokenIndex % Math.max(1, distractors.length - 2) + 3)]);
+      if (options.length !== 4) return;
+      const stem = fact.replace(word, "ــــــــ");
+      const page = chapter.factPages?.[factIndex] || chapter.page;
+      bank.push({
+        id: makeQuestionId(chapter, fact, tokenIndex),
+        chapterNumber: chapter.number,
+        prompt: `أكمل العبارة المنقولة من الفصل ${chapter.number} «${chapter.title}»:\n${stem}`,
+        options,
+        correctIndex: options.indexOf(word),
+        reference: `الفصل ${chapter.number}: ${chapter.title}${page ? `، الصفحة ${page}` : ""}`
+      });
     });
   });
 
@@ -626,7 +638,7 @@ function renderTab() {
 
 async function getQuizQuestions() {
   const source = await loadSourceDocument();
-  if (!source.text || source.chapters.length === 0) {
+  if (source.chapters.length === 0) {
     return { questions: [], eligible: [], insufficient: [], exhausted: [] };
   }
 
@@ -641,7 +653,7 @@ async function getQuizQuestions() {
 
   for (const chapter of chapters) {
     const bank = makeChapterQuestionBank(chapter);
-    if (chapter.facts.length < minimumQuestionsPerChapter || bank.length < minimumQuestionsPerChapter) {
+    if (bank.length === 0) {
       insufficient.push(chapter);
       continue;
     }
@@ -667,11 +679,11 @@ async function getQuizQuestions() {
 async function renderQuizSelection() {
   const source = await loadSourceDocument();
   const chapters = source.chapters;
-  if (!source.text || chapters.length === 0) {
+  if (chapters.length === 0) {
     tabContent.innerHTML = `
       <div class="resource-empty">
-        <strong>لا يتوفر نص فصل موثق لهذه المادة في المشروع.</strong>
-        <p>لن يُنشأ أي اختبار أو يُسجَّل أي نتيجة؛ اربط نصاً أو ملفًا موثقاً للكتاب المطلوب أولاً.</p>
+        <strong>${escapeHtml(source.error || "لا يتوفر ملف نصي مربوط لهذه المادة.")}</strong>
+        <p>لن تُنشأ أسئلة خارج نص الكتاب.</p>
       </div>
     `;
     return;
@@ -683,11 +695,11 @@ async function renderQuizSelection() {
         <small>${escapeHtml(activeSubject.title)}</small>
       </div>
       <p class="quiz-disclaimer">الأسئلة والأجوبة مُستخرجة حصراً من نص الفصل المرفق في المشروع، مع ذكر مرجع الفصل.</p>
-      <p class="quiz-disclaimer">يلزم توفر ${minimumQuestionsPerChapter} عبارات نصية مستقلة على الأقل في الفصل حتى لا نكرر أو نخترع أسئلة.</p>
+      <p class="quiz-disclaimer">سيبدأ الاختبار بالأسئلة الممكن استخراجها من نص الفصول المختارة فقط؛ قد يقل عددها إذا كان النص قصيراً.</p>
       <div class="chapter-options">
         <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="all" ${selectedQuizChapters.includes("all") ? "checked" : ""} /><span>جميع الفصول</span></label>
         ${chapters.map((chapter) => `
-          <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="${chapter.number}" ${selectedQuizChapters.includes(chapter.number) ? "checked" : ""} /><span>الفصل ${chapter.number} — ${escapeHtml(chapter.title)} (${chapter.facts.length} عبارات)</span></label>
+          <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="${chapter.number}" ${selectedQuizChapters.includes(chapter.number) ? "checked" : ""} /><span>الفصل ${chapter.number} — ${escapeHtml(chapter.title)} (${makeChapterQuestionBank(chapter).length} أسئلة نصية)</span></label>
         `).join("")}
       </div>
       <button type="button" class="quiz-next" id="startQuiz">بدء الاختبار</button>
@@ -733,7 +745,7 @@ async function startQuiz() {
   if (result.questions.length === 0) {
     const exhaustedNumbers = result.exhausted.map((chapter) => chapter.number);
     const insufficientText = result.insufficient.length
-      ? `<p>لا يتوفر نص كتاب كافٍ للفصول: ${result.insufficient.map((chapter) => `الفصل ${chapter.number} (${escapeHtml(chapter.title)})`).join("، ")}. يلزم ${minimumQuestionsPerChapter} عبارة مستقلة على الأقل لكل فصل.</p>`
+      ? `<p>لا توجد عبارات كافية لاستخراج أسئلة من نص الكتاب للفصول: ${result.insufficient.map((chapter) => `الفصل ${chapter.number} (${escapeHtml(chapter.title)})`).join("، ")}.</p>`
       : "";
     const exhaustedText = result.eligible.length && result.exhausted.length === result.eligible.length
       ? `<p>تم عرض جميع الأسئلة المتاحة للفصول المحددة.</p><button type="button" class="quiz-next" id="resetQuestionHistory">إعادة تصفير سجل الأسئلة لهذه الفصول</button>`
