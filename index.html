@@ -32,6 +32,10 @@
 
     <main>
       <section class="hero">
+        <div class="daily-verse" id="dailyVerse" aria-label="الآية القرآنية اليومية">
+          <span>آية اليوم</span>
+          <p id="dailyVerseText"></p>
+        </div>
         <div class="hero-copy">
           <p class="eyebrow">مكتبة معرفية متكاملة</p>
           <h1>تعلم بسهولة،<br /><span>وابحث بذكاء.</span></h1>
@@ -125,6 +129,17 @@
         <div class="tab-content" id="tabContent"></div>
       </dialog>
     </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الأساسي">
+      <button type="button" id="bottomHome" class="bottom-nav-item active">
+        <span aria-hidden="true">⌂</span>
+        <strong>المنزل</strong>
+      </button>
+      <button type="button" id="bottomQuiz" class="bottom-nav-item">
+        <span aria-hidden="true">✓</span>
+        <strong>منصة الاختبارات</strong>
+      </button>
+    </nav>
 
     <footer>
       <p>مكتبتي الدراسية — مساحة تعلّم تنمو معك.</p>

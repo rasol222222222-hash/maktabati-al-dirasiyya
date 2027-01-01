@@ -911,6 +911,53 @@ body.dark .training-disclaimer { border-color: #75623d; background: #4a4028; col
 
 footer { border-top: 1px solid var(--line); text-align: center; color: var(--muted); padding: 20px; background: var(--surface); }
 
+.daily-verse {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  max-width: 360px;
+  z-index: 3;
+  border: 1px solid rgba(37, 99, 235, .12);
+  border-radius: 12px;
+  background: rgba(255,255,255,.78);
+  padding: 8px 12px;
+}
+.daily-verse span { color: var(--primary); font-size: 11px; font-weight: 900; }
+.daily-verse p { margin: 3px 0 0; font-size: 12px; line-height: 1.7; }
+body.dark .daily-verse { background: rgba(27,36,51,.88); }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(390px, calc(100% - 24px));
+  height: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.bottom-nav-item {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.bottom-nav-item span { font-size: 18px; line-height: 1; }
+.bottom-nav-item strong { font-size: 12px; }
+.bottom-nav-item.active { color: var(--primary); background: var(--primary-soft); }
+body { padding-bottom: 82px; }
+
 @media (max-width: 1240px) {
   .hero, .tools, .resources, .progress-section { margin-right: 24px; margin-left: 24px; }
 }
