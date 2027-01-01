@@ -62,7 +62,7 @@ let quizExhaustedChapters = [];
 async function loadLibraryCatalog() {
   if (libraryCatalog) return libraryCatalog;
   try {
-    const response = await fetch("./library-content/catalog.json?v=20270101.3");
+    const response = await fetch("./library-content/catalog.json?v=20270101.4");
     if (!response.ok) throw new Error("تعذر تحميل فهرس المكتبة.");
     const data = await response.json();
     libraryCatalog = data && Array.isArray(data.items) ? data : { items: [] };
@@ -242,7 +242,7 @@ function renderShelf() {
     .filter(subjectMatches);
 
   shelfTitle.textContent = `مكتبة ${gradeLabel()}`;
-  resultCount.textContent = `${visible.length} ${visible.length === 1 ? "مادة" : "مواد"}`;
+  resultCount.textContent = `${visible.length} ${visible.length === 1 ? "مادة" : "مواد"} • مرجع لكل مادة`;
   emptyState.hidden = visible.length !== 0;
 
   bookShelf.innerHTML = `<div class="shelf-row">${visible.map((subject, index) => `

@@ -913,17 +913,27 @@ footer { border-top: 1px solid var(--line); text-align: center; color: var(--mut
 
 .daily-verse {
   position: absolute;
-  top: 18px;
-  left: 24px;
-  max-width: 360px;
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100% - 48px));
+  transform: translate(-50%, -50%);
+  text-align: center;
   z-index: 3;
-  border: 1px solid rgba(37, 99, 235, .12);
-  border-radius: 12px;
-  background: rgba(255,255,255,.78);
-  padding: 8px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.88);
+  padding: 20px 24px;
+  box-shadow: 0 12px 35px rgba(37, 99, 235, .12);
+  backdrop-filter: blur(8px);
 }
-.daily-verse span { color: var(--primary); font-size: 11px; font-weight: 900; }
-.daily-verse p { margin: 3px 0 0; font-size: 12px; line-height: 1.7; }
+.daily-verse span { color: var(--primary); font-size: 15px; font-weight: 900; }
+.daily-verse p {
+  margin: 8px 0 0;
+  font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", Tahoma, serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.55;
+}
 body.dark .daily-verse { background: rgba(27,36,51,.88); }
 
 .bottom-nav {
@@ -975,7 +985,13 @@ body { padding-bottom: 82px; }
   .reading-modes { margin-inline-start: auto; }
 }
 @media (max-width: 650px) {
-  .daily-verse { position: relative; top: auto; left: auto; max-width: none; margin: 14px 16px 0; }
+  .daily-verse {
+    top: 18%;
+    left: 50%;
+    width: calc(100% - 32px);
+    padding: 14px 16px;
+  }
+  .daily-verse p { font-size: 23px; }
   .topbar { height: 68px; gap: 12px; }
   .brand { font-size: 16px; }
   .brand-mark { width: 34px; height: 34px; }
