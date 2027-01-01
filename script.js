@@ -50,6 +50,9 @@ const questionHistoryStorageKey = "textbook-question-history-v2";
 const appStateStorageKey = "maktabati-app-state-v1";
 const quizSessionStorageKey = "maktabati-quiz-session-v1";
 const assistantHistoryStorageKey = "maktabati-assistant-history-v1";
+const studyPlanStorageKey = "maktabati-study-plan-v1";
+const studyNotesStorageKey = "maktabati-study-notes-v1";
+const familyTrackingStorageKey = "maktabati-family-tracking-v1";
 const maximumQuestionsPerQuiz = 36;
 
 let activeSubject = null;
@@ -64,7 +67,7 @@ let quizExhaustedChapters = [];
 async function loadLibraryCatalog() {
   if (libraryCatalog) return libraryCatalog;
   try {
-    const response = await fetch("./library-content/catalog.json?v=20270101.8");
+    const response = await fetch("./library-content/catalog.json?v=20270101.9");
     if (!response.ok) throw new Error("تعذر تحميل فهرس المكتبة.");
     const data = await response.json();
     libraryCatalog = data && Array.isArray(data.items) ? data : { items: [] };
@@ -462,14 +465,72 @@ function renderAIAssistant() {
         <div class="ai-message assistant"><strong>المساعد</strong><p>مرحباً. سأعتمد حصراً على نص الكتاب للفصل المحدد في سياقك الدراسي، وسأخبرك إذا لم أجد فيه إجابة موثقة.</p></div>
       </div>
       <form class="ai-composer" id="aiComposer">
-        <input type="text" name="message" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك داخل هذه المادة…" required />
+        <div class="tutor-tools">
+          <input type="text" name="message" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك داخل هذه المادة…" required />
+          <button type="button" id="voiceTutor" title="التحدث صوتياً">🎙️ صوت</button>
+          <label class="tutor-upload" title="تصوير سؤال أو صفحة">
+            📷 صورة
+            <input type="file" id="tutorImage" accept="image/*" capture="environment" hidden />
+          </label>
+        </div>
         <button type="submit">إرسال</button>
       </form>
+      <img id="tutorImagePreview" class="tutor-image-preview" alt="معاينة سؤال أو صفحة الكتاب" />
     </div>
   `;
 
   const form = tabContent.querySelector("#aiComposer");
   const messages = tabContent.querySelector("#aiMessages");
+  const voiceButton = tabContent.querySelector("#voiceTutor");
+  const imageInput = tabContent.querySelector("#tutorImage");
+  const imagePreview = tabContent.querySelector("#tutorImagePreview");
+
+  voiceButton.addEventListener("click", () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      window.alert("التعرف الصوتي غير مدعوم في هذا المتصفح.");
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = "ar-IQ";
+    recognition.interimResults = false;
+    voiceButton.textContent = "🎙️ جاري الاستماع...";
+    recognition.onresult = (event) => {
+      const text = event.results[0][0].transcript;
+      form.elements.message.value = text;
+      voiceButton.textContent = "🎙️ صوت";
+    };
+    recognition.onerror = () => {
+      voiceButton.textContent = "🎙️ صوت";
+    };
+    recognition.onend = () => {
+      voiceButton.textContent = "🎙️ صوت";
+    };
+    recognition.start();
+  });
+
+  imageInput.addEventListener("change", () => {
+    const file = imageInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      window.alert("يرجى اختيار صورة.");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      window.alert("الصورة كبيرة جداً؛ اختر صورة أقل من 8 ميجابايت.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      imagePreview.src = String(reader.result);
+      imagePreview.style.display = "block";
+      const visibleText = window.prompt("أدخل النص الظاهر في الصورة للتدقيق والشرح من الكتاب:");
+      if (visibleText && visibleText.trim()) {
+        form.elements.message.value = `اشرح وحل النص التالي من سؤال الصورة مع الرجوع للفصل المحدد فقط:\n${visibleText.trim()}`;
+      }
+    };
+    reader.readAsDataURL(file);
+  });
   const historyKey = getAssistantHistoryKey();
   let savedMessages = [];
   try {
@@ -495,6 +556,12 @@ function renderAIAssistant() {
     messages.insertAdjacentHTML("beforeend", `<div class="ai-message assistant"><strong>المساعد</strong><p>${escapeHtml(reply)}</p></div>`);
     saveAssistantMessage(historyKey, "user", question);
     saveAssistantMessage(historyKey, "assistant", reply);
+    if ("speechSynthesis" in window) {
+      const speech = new SpeechSynthesisUtterance(reply);
+      speech.lang = "ar-IQ";
+      speech.rate = 0.95;
+      window.speechSynthesis.speak(speech);
+    }
     messages.scrollTop = messages.scrollHeight;
   });
 }
@@ -512,7 +579,7 @@ async function loadSourceDocument() {
     };
   }
   try {
-    const response = await fetch(`./${entry.textbookSourcePath}?v=20270101.8`);
+    const response = await fetch(`./${entry.textbookSourcePath}?v=20270101.9`);
     if (!response.ok) throw new Error("تعذر تحميل ملف نص الكتاب المحدد.");
     const data = await response.json();
     const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "مشترك";
@@ -1114,6 +1181,7 @@ function openSubject(index) {
   selectedQuizChapters = ["all"];
   saveAppState({ activeSubject: activeSubject.title });
   recordSubjectReview(activeSubject.title);
+  document.querySelector("#subjectTabs").hidden = false;
   dialogTitle.textContent = activeSubject.title;
   dialogCategory.textContent = `${gradeLabel()} • ${activeSubject.category}`;
   activeTab = "الكتب";
@@ -1123,6 +1191,230 @@ function openSubject(index) {
   renderTab();
   subjectDialog.showModal();
 }
+
+function openFeature(feature) {
+  document.querySelector("#subjectTabs").hidden = true;
+  dialogCategory.textContent = "تعلم ومتابعة";
+  if (feature === "planner") {
+    dialogTitle.textContent = "خطة الدراسة والملاحظات";
+    renderStudyPlanner();
+  } else if (feature === "labs") {
+    dialogTitle.textContent = "محتوى تفاعلي ومراجعة سريعة";
+    renderLearningLabs();
+  } else {
+    dialogTitle.textContent = "متابعة المدرسة والأهل";
+    renderFamilyPanel();
+  }
+  subjectDialog.showModal();
+}
+
+function readJsonStorage(key, fallback) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    return saved ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function renderStudyPlanner() {
+  const plans = readJsonStorage(studyPlanStorageKey, []);
+  const notes = readJsonStorage(studyNotesStorageKey, "");
+  tabContent.innerHTML = `
+    <div class="planner-grid">
+      <form class="planner-form" id="planForm">
+        <strong>خطة المراجعة اليومية</strong>
+        <input name="task" maxlength="120" placeholder="مهمة المراجعة..." required />
+        <input name="time" type="time" required />
+        <select name="subject">${curriculum[stageSelect.value].map((name) => `<option>${escapeHtml(name)}</option>`).join("")}</select>
+        <button type="submit">إضافة للخطة</button>
+        <ul class="plan-list" id="planList"></ul>
+      </form>
+      <div class="notes-panel">
+        <strong>ملاحظاتك ولوحتك</strong>
+        <textarea id="studyNotes" placeholder="دوّن ملاحظة أو قاعدة مهمة...">${escapeHtml(notes)}</textarea>
+        <canvas class="drawing-canvas" id="drawingCanvas" aria-label="لوحة رسم"></canvas>
+        <button type="button" class="quiz-prev" id="clearDrawing">مسح الرسم</button>
+      </div>
+    </div>
+  `;
+
+  const list = tabContent.querySelector("#planList");
+  function renderPlanList() {
+    list.innerHTML = plans.map((item, index) => `
+      <li class="plan-item ${item.done ? "done" : ""}">
+        <span>${escapeHtml(item.time)} — ${escapeHtml(item.subject)}: ${escapeHtml(item.task)}</span>
+        <button type="button" data-plan-index="${index}" aria-label="${item.done ? "إعادة المهمة" : "إنجاز المهمة"}">${item.done ? "↺" : "✓"}</button>
+      </li>
+    `).join("");
+  }
+  renderPlanList();
+  tabContent.querySelector("#planForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    plans.push({ task: String(data.get("task")).trim(), time: String(data.get("time")), subject: String(data.get("subject")), done: false });
+    localStorage.setItem(studyPlanStorageKey, JSON.stringify(plans));
+    renderPlanList();
+    event.currentTarget.task.value = "";
+  });
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-plan-index]");
+    if (!button) return;
+    const index = Number(button.dataset.planIndex);
+    plans[index].done = !plans[index].done;
+    localStorage.setItem(studyPlanStorageKey, JSON.stringify(plans));
+    renderPlanList();
+  });
+  tabContent.querySelector("#studyNotes").addEventListener("input", (event) => {
+    localStorage.setItem(studyNotesStorageKey, JSON.stringify(event.target.value));
+  });
+
+  const canvas = tabContent.querySelector("#drawingCanvas");
+  const ctx = canvas.getContext("2d");
+  const resizeCanvas = () => {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(300, rect.width);
+    canvas.height = 230;
+  };
+  resizeCanvas();
+  let drawing = false;
+  const point = (event) => {
+    const rect = canvas.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientX ? event.clientY - rect.top : 0 };
+  };
+  canvas.addEventListener("pointerdown", (event) => {
+    drawing = true;
+    canvas.setPointerCapture(event.pointerId);
+    ctx.beginPath();
+    const p = point(event);
+    ctx.moveTo(p.x, p.y);
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!drawing) return;
+    const p = point(event);
+    ctx.lineTo(p.x, p.y);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--text").trim();
+    ctx.lineCap = "round";
+    ctx.stroke();
+  });
+  canvas.addEventListener("pointerup", () => { drawing = false; });
+  tabContent.querySelector("#clearDrawing").addEventListener("click", () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  });
+}
+
+function renderLearningLabs() {
+  tabContent.innerHTML = `
+    <div class="lab-grid">
+      <article class="lab-card"><strong>مختبر المفاهيم</strong><span>تعلمًا بواسطة أمثلة قصيرة</span><button type="button" data-lab="concept">ابدأ المختبر</button></article>
+      <article class="lab-card"><strong>لعبة الترتيب</strong><span>رتب خطوات الحل</span><button type="button" data-lab="game">العب الآن</button></article>
+      <article class="lab-card"><strong>ريلز المراجعة</strong><span>ملخصات سريعة للدرس</span><button type="button" data-lab="reels">شاهد الملخصات</button></article>
+    </div>
+  `;
+  tabContent.querySelectorAll("[data-lab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.lab === "reels") {
+        renderReels();
+      } else if (button.dataset.lab === "game") {
+        renderStudyGame();
+      } else {
+        renderConceptLab();
+      }
+    });
+  });
+}
+
+function renderConceptLab() {
+  tabContent.innerHTML = `
+    <div class="notes-panel">
+      <p class="eyebrow">${escapeHtml(activeSubject?.title || "المادة")}</p>
+      <h3>مثال تفاعلي: المفهوم ← الدليل ← النتيجة</h3>
+      <ol><li>حدّد المفهوم الموجود في الدرس.</li><li>اكتب دليلًا واحدًا يدعم الفكرة.</li><li>استنتج النتيجة وافعها بالخطوات.</li></ol>
+      <button type="button" class="quiz-next" data-back-labs>العودة للمحتوى التفاعلي</button>
+    </div>
+  `;
+  tabContent.querySelector("[data-back-labs]").addEventListener("click", renderLearningLabs);
+}
+
+function renderStudyGame() {
+  const steps = ["تحديد المطلوب", "استخراج المعطيات", "اختيار القاعدة", "تطبيق الخطوات", "التحقق من النتيجة"];
+  const mixed = shuffle([...steps]);
+  tabContent.innerHTML = `
+    <div class="notes-panel">
+      <h3>رتب خطوات الحل</h3>
+      <div id="gameSteps" class="plan-list">${mixed.map((step) => `<button type="button" class="plan-item" data-game-step="${escapeHtml(step)}">${escapeHtml(step)}</button>`).join("")}</div>
+      <p id="gameResult" aria-live="polite"></p>
+      <button type="button" class="quiz-next" data-back-labs>العودة</button>
+    </div>
+  `;
+  let answer = [];
+  tabContent.querySelectorAll("[data-game-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      answer.push(button.dataset.gameStep);
+      if (answer.length === steps.length) {
+        document.querySelector("#gameResult").textContent = answer.join("، ") === steps.join("، ")
+          ? "أحسنت! رتبّت الخطوات بشكل صحيح."
+          : "حاول مرة أخرى: المطلوب ثم المعطيات ثم القاعدة ثم الحل ثم التحقق.";
+      }
+    });
+  });
+  tabContent.querySelector("[data-back-labs]").addEventListener("click", renderLearningLabs);
+}
+
+function renderReels() {
+  const cards = [
+    ["راجع باختصار", "حدد الفكرة الرئيسة، ثم مثال واحد، ثم سؤال تحقق."],
+    ["خطوات الحل", "المطلوب — المعطيات — القاعدة — التطبيق — التحقق."],
+    ["قبل الامتحان", "راجع الأخطاء السابقة ولا تحفظ دون فهم."]
+  ];
+  tabContent.innerHTML = `
+    <div class="reels-grid">
+      ${cards.map(([title, text]) => `<article class="reel-card"><strong>${title}</strong><span>${text}</span></article>`).join("")}
+    </div>
+    <button type="button" class="quiz-next" data-back-labs>العودة للمحتوى التفاعلي</button>
+  `;
+  tabContent.querySelector("[data-back-labs]").addEventListener("click", renderLearningLabs);
+}
+
+function renderFamilyPanel() {
+  const records = readJsonStorage(familyTrackingStorageKey, [
+    { name: "حضور اليوم", value: "حاضر", date: getLocalDateKey() },
+    { name: "الواجب", value: "قيد المتابعة", date: getLocalDateKey() }
+  ]);
+  tabContent.innerHTML = `
+    <div class="family-panel">
+      <form class="family-form" id="familyForm">
+        <input name="name" maxlength="80" placeholder="نوع المتابعة (حضور، واجب، نتيجة)" required />
+        <input name="value" maxlength="80" placeholder="الحالة أو النتيجة" required />
+        <button type="submit">إضافة</button>
+      </form>
+      <ul class="family-list" id="familyList"></ul>
+      <small>تخزين محلي تجريبي للأهل والمدرسة؛ لا تتم مزامنة بيانات حقيقية مع خادم.</small>
+    </div>
+  `;
+  const list = tabContent.querySelector("#familyList");
+  const renderList = () => {
+    list.innerHTML = records.map((record) => `
+      <li class="family-item"><strong>${escapeHtml(record.name)}</strong><span>${escapeHtml(record.value)}</span><small>${escapeHtml(record.date)}</small></li>
+    `).join("");
+  };
+  renderList();
+  tabContent.querySelector("#familyForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    records.unshift({ name: String(data.get("name")).trim(), value: String(data.get("value")).trim(), date: getLocalDateKey() });
+    localStorage.setItem(familyTrackingStorageKey, JSON.stringify(records));
+    renderList();
+    event.currentTarget.reset();
+  });
+}
+
+document.querySelectorAll("[data-feature]").forEach((button) => {
+  button.addEventListener("click", () => openFeature(button.dataset.feature));
+});
 
 stageSelect.addEventListener("change", () => {
   updateGrades();
