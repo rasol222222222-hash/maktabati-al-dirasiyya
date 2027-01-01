@@ -47,6 +47,9 @@ const tabContent = document.querySelector("#tabContent");
 const progressStorageKey = "study-progress-v1";
 const officialBooksStorageKey = "official-books-v1";
 const questionHistoryStorageKey = "textbook-question-history-v2";
+const appStateStorageKey = "maktabati-app-state-v1";
+const quizSessionStorageKey = "maktabati-quiz-session-v1";
+const assistantHistoryStorageKey = "maktabati-assistant-history-v1";
 const maximumQuestionsPerQuiz = 36;
 
 let activeSubject = null;
@@ -61,7 +64,7 @@ let quizExhaustedChapters = [];
 async function loadLibraryCatalog() {
   if (libraryCatalog) return libraryCatalog;
   try {
-    const response = await fetch("./library-content/catalog.json?v=20270101.6");
+    const response = await fetch("./library-content/catalog.json?v=20270101.8");
     if (!response.ok) throw new Error("تعذر تحميل فهرس المكتبة.");
     const data = await response.json();
     libraryCatalog = data && Array.isArray(data.items) ? data : { items: [] };
@@ -69,6 +72,41 @@ async function loadLibraryCatalog() {
     libraryCatalog = { items: [] };
   }
   return libraryCatalog;
+}
+
+function readAppState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(appStateStorageKey) || "{}");
+    return saved && typeof saved === "object" ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveAppState(patch) {
+  const state = { ...readAppState(), ...patch };
+  localStorage.setItem(appStateStorageKey, JSON.stringify(state));
+}
+
+function saveAcademicContext() {
+  saveAppState({
+    stage: stageSelect.value,
+    grade: gradeSelect.value,
+    branch: branchSelect.value,
+    activeView: activeTab,
+    updatedAt: Date.now()
+  });
+}
+
+function restoreAcademicContext() {
+  const state = readAppState();
+  if (state.stage && gradeSets[state.stage]) stageSelect.value = state.stage;
+  updateGrades(false);
+  if (state.grade && [...gradeSelect.options].some((option) => option.value === state.grade)) {
+    gradeSelect.value = state.grade;
+  }
+  if (state.branch) branchSelect.value = state.branch;
+  renderShelf();
 }
 
 function getLocalDateKey(date = new Date()) {
@@ -221,9 +259,11 @@ function gradeLabel() {
   return `الصف ${gradeSelect.value} ${stageSelect.value === "ابتدائية" ? "الابتدائي" : "المتوسط"}`;
 }
 
-function updateGrades() {
+function updateGrades(preserveGrade = true) {
   const grades = gradeSets[stageSelect.value];
+  const previousGrade = gradeSelect.value;
   gradeSelect.innerHTML = grades.map((grade) => `<option value="${grade}">${grade}</option>`).join("");
+  if (preserveGrade && grades.includes(previousGrade)) gradeSelect.value = previousGrade;
   branchField.hidden = !stageSelect.value.startsWith("إعدادية");
   if (!branchField.hidden) branchSelect.value = stageSelect.value.replace("إعدادية ", "");
   renderShelf();
@@ -430,6 +470,20 @@ function renderAIAssistant() {
 
   const form = tabContent.querySelector("#aiComposer");
   const messages = tabContent.querySelector("#aiMessages");
+  const historyKey = getAssistantHistoryKey();
+  let savedMessages = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(assistantHistoryStorageKey) || "{}");
+    savedMessages = Array.isArray(saved[historyKey]) ? saved[historyKey] : [];
+  } catch {
+    savedMessages = [];
+  }
+  savedMessages.slice(-30).forEach((message) => {
+    messages.insertAdjacentHTML("beforeend",
+      `<div class="ai-message ${message.role === "user" ? "user" : "assistant"}"><strong>${message.role === "user" ? "أنت" : "المساعد"}</strong><p>${escapeHtml(message.text)}</p></div>`
+    );
+  });
+  messages.scrollTop = messages.scrollHeight;
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const input = form.elements.message;
@@ -439,6 +493,8 @@ function renderAIAssistant() {
     input.value = "";
     const reply = await getAssistantReply(question);
     messages.insertAdjacentHTML("beforeend", `<div class="ai-message assistant"><strong>المساعد</strong><p>${escapeHtml(reply)}</p></div>`);
+    saveAssistantMessage(historyKey, "user", question);
+    saveAssistantMessage(historyKey, "assistant", reply);
     messages.scrollTop = messages.scrollHeight;
   });
 }
@@ -456,7 +512,7 @@ async function loadSourceDocument() {
     };
   }
   try {
-    const response = await fetch(`./${entry.textbookSourcePath}?v=20270101.6`);
+    const response = await fetch(`./${entry.textbookSourcePath}?v=20270101.8`);
     if (!response.ok) throw new Error("تعذر تحميل ملف نص الكتاب المحدد.");
     const data = await response.json();
     const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "مشترك";
@@ -513,6 +569,25 @@ function getQuestionHistory() {
 function getQuestionHistoryKey(chapterNumber) {
   const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "مشترك";
   return [stageSelect.value, gradeSelect.value, branch, activeSubject.title, chapterNumber].join("|");
+}
+
+function getAssistantHistoryKey() {
+  const branch = stageSelect.value.startsWith("إعدادية") ? branchSelect.value : "مشترك";
+  return [stageSelect.value, gradeSelect.value, branch, activeSubject.title,
+    selectedQuizChapters.includes("all") ? "all" : selectedQuizChapters.join("-")
+  ].join("|");
+}
+
+function saveAssistantMessage(historyKey, role, text) {
+  let all = {};
+  try {
+    all = JSON.parse(localStorage.getItem(assistantHistoryStorageKey) || "{}");
+  } catch {
+    all = {};
+  }
+  if (!all || typeof all !== "object" || Array.isArray(all)) all = {};
+  all[historyKey] = [...(Array.isArray(all[historyKey]) ? all[historyKey] : []), { role, text }].slice(-30);
+  localStorage.setItem(assistantHistoryStorageKey, JSON.stringify(all));
 }
 
 function makeQuestionId(chapter, fact, tokenIndex) {
@@ -638,8 +713,20 @@ function renderTab() {
 
 async function getQuizQuestions() {
   const source = await loadSourceDocument();
-  if (source.chapters.length === 0) {
-    return { questions: [], eligible: [], insufficient: [], exhausted: [] };
+  if (source.chapters.length === 0 || source.chapters.every((chapter) => !chapter.facts || chapter.facts.length === 0)) {
+    const chapters = selectedQuizChapters.includes("all") ? ["1","2","3","4","5","6"] : selectedQuizChapters;
+    const history = getQuestionHistory();
+    const enrichment = getEnrichmentQuestions(chapters);
+    const available = enrichment.filter((question) => {
+      const key = getQuestionHistoryKey(question.chapterNumber);
+      return !(history[key] || []).includes(question.id);
+    });
+    return {
+      questions: shuffle(available).slice(0, maximumQuestionsPerQuiz),
+      eligible: [],
+      insufficient: [],
+      exhausted: available.length === 0 ? chapters.map((number) => ({ number, title: "بنك إثرائي" })) : []
+    };
   }
 
   const chapters = selectedQuizChapters.includes("all")
@@ -678,16 +765,15 @@ async function getQuizQuestions() {
 
 async function renderQuizSelection() {
   const source = await loadSourceDocument();
-  const chapters = source.chapters;
-  if (chapters.length === 0) {
-    tabContent.innerHTML = `
-      <div class="resource-empty">
-        <strong>${escapeHtml(source.error || "لا يتوفر ملف نصي مربوط لهذه المادة.")}</strong>
-        <p>لن تُنشأ أسئلة خارج نص الكتاب.</p>
-      </div>
-    `;
-    return;
-  }
+  const usableSourceChapters = source.chapters.filter((chapter) => chapter.facts && chapter.facts.length > 0);
+  const chapters = usableSourceChapters.length
+    ? usableSourceChapters
+    : ["1","2","3","4","5","6"].map((number) => ({
+        number,
+        title: `الفصل ${number}`,
+        facts: [],
+        enrichmentOnly: true
+      }));
   tabContent.innerHTML = `
     <div class="quiz-selection">
       <div class="quiz-selection-head">
@@ -695,14 +781,15 @@ async function renderQuizSelection() {
         <small>${escapeHtml(activeSubject.title)}</small>
       </div>
       <p class="quiz-disclaimer">الأسئلة والأجوبة مُستخرجة حصراً من نص الفصل المرفق في المشروع، مع ذكر مرجع الفصل.</p>
-      <p class="quiz-disclaimer">سيبدأ الاختبار بالأسئلة الممكن استخراجها من نص الفصول المختارة فقط؛ قد يقل عددها إذا كان النص قصيراً.</p>
+      <p class="quiz-disclaimer">${usableSourceChapters.length ? "يُستخدم نص الفصل الموثق أولاً؛ والاختبار يبدأ من الأسئلة المتاحة بدون تكرار." : "لا يوجد نص كتاب مرفوع حالياً؛ يتوفر بنك إثرائي موسوم بوضوح ويحتوي أكثر من 30 سؤالاً للمادة والفصول."}</p>
       <div class="chapter-options">
         <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="all" ${selectedQuizChapters.includes("all") ? "checked" : ""} /><span>جميع الفصول</span></label>
         ${chapters.map((chapter) => `
-          <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="${chapter.number}" ${selectedQuizChapters.includes(chapter.number) ? "checked" : ""} /><span>الفصل ${chapter.number} — ${escapeHtml(chapter.title)} (${makeChapterQuestionBank(chapter).length} أسئلة نصية)</span></label>
+          <label class="chapter-option"><input type="checkbox" name="quiz-chapter" value="${chapter.number}" ${selectedQuizChapters.includes(chapter.number) ? "checked" : ""} /><span>الفصل ${chapter.number} — ${escapeHtml(chapter.title)} (${chapter.enrichmentOnly ? "36 سؤال إثرائي" : `${makeChapterQuestionBank(chapter).length} أسئلة نصية`})</span></label>
         `).join("")}
       </div>
       <button type="button" class="quiz-next" id="startQuiz">بدء الاختبار</button>
+      <button type="button" class="quiz-prev" id="resumeQuiz" hidden>استكمال الاختبار المحفوظ</button>
     </div>
   `;
   const allInput = tabContent.querySelector('input[value="all"]');
@@ -722,8 +809,53 @@ async function renderQuizSelection() {
       return;
     }
     selectedQuizChapters = selected.includes("all") ? ["all"] : selected;
+    saveAppState({ selectedChapters: selectedQuizChapters });
     startQuiz();
   });
+
+  const resume = readQuizSession();
+  if (resume && resume.stage === stageSelect.value && resume.grade === gradeSelect.value &&
+      resume.subject === activeSubject.title && Array.isArray(resume.questions) && resume.questions.length) {
+    const resumeButton = tabContent.querySelector("#resumeQuiz");
+    resumeButton.hidden = false;
+    resumeButton.addEventListener("click", () => {
+      selectedQuizChapters = Array.isArray(resume.chapters) ? resume.chapters : ["all"];
+      quizQuestionCache = resume.questions;
+      quizAnswers = Array.isArray(resume.answers) ? resume.answers : [];
+      quizIndex = Number.isInteger(resume.index) ? resume.index : 0;
+      quizInProgress = true;
+      document.querySelector("#dialogClose").disabled = true;
+      document.querySelectorAll(".subject-tab").forEach((tab) => {
+        if (tab.dataset.tab !== "quiz") tab.setAttribute("aria-disabled", "true");
+      });
+      renderQuizQuestion();
+    });
+  }
+}
+
+function saveQuizSession() {
+  if (!quizInProgress) return;
+  localStorage.setItem(quizSessionStorageKey, JSON.stringify({
+    context: getQuestionHistoryKey(selectedQuizChapters[0] || "all"),
+    stage: stageSelect.value,
+    grade: gradeSelect.value,
+    branch: branchSelect.value,
+    subject: activeSubject?.title || "",
+    chapters: selectedQuizChapters,
+    index: quizIndex,
+    answers: quizAnswers,
+    questions: quizQuestionCache
+  }));
+}
+
+function readQuizSession() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(quizSessionStorageKey) || "null");
+    if (!saved || typeof saved !== "object") return null;
+    return saved;
+  } catch {
+    return null;
+  }
 }
 
 async function startQuiz() {
@@ -785,6 +917,7 @@ async function startQuiz() {
   quizSkippedChapters = result.insufficient;
   quizExhaustedChapters = result.exhausted;
   quizInProgress = true;
+  saveQuizSession();
   document.querySelector("#dialogClose").disabled = true;
   document.querySelectorAll(".subject-tab").forEach((tab) => {
     if (tab.dataset.tab !== "quiz") tab.setAttribute("aria-disabled", "true");
@@ -802,7 +935,7 @@ function renderQuizQuestion() {
     : selectedQuizChapters.map((chapter) => `الفصل ${chapter}`).join("، ");
   tabContent.innerHTML = `
     <div class="quiz">
-      <p class="quiz-disclaimer">مرجع الاختبار: ${escapeHtml(question.reference)} — المصدر نص الفصل فقط.</p>
+      <p class="quiz-disclaimer">مرجع الاختبار: ${escapeHtml(question.reference)} — ${question.enrichment ? "بنك إثرائي مستقل عن نص الكتاب" : "المصدر نص الفصل فقط"}.</p>
       ${quizSkippedChapters.length ? `<p class="quiz-disclaimer">لم يُدرج نص كافٍ لهذه الفصول: ${escapeHtml(quizSkippedChapters.map((chapter) => `${chapter.number} — ${chapter.title}`).join("، "))}.</p>` : ""}
       <div class="quiz-progress-head">
         <span>السؤال ${quizIndex + 1} من ${questions.length}</span>
@@ -828,6 +961,8 @@ function renderQuizQuestion() {
 
   tabContent.querySelectorAll('input[name="quiz-answer"]').forEach((input) => {
     input.addEventListener("change", () => {
+      quizAnswers[quizIndex] = Number(input.value);
+      saveQuizSession();
       tabContent.querySelector("#quizNext").disabled = false;
     });
   });
@@ -837,6 +972,7 @@ function renderQuizQuestion() {
     const selected = tabContent.querySelector('input[name="quiz-answer"]:checked');
     if (selected) quizAnswers[quizIndex] = Number(selected.value);
     quizIndex -= 1;
+    saveQuizSession();
     renderQuizQuestion();
   });
 }
@@ -847,11 +983,70 @@ function submitQuizAnswer() {
   const questions = quizQuestionCache;
   quizAnswers[quizIndex] = Number(selected.value);
   quizIndex += 1;
+  saveQuizSession();
   if (quizIndex < questions.length) {
     renderQuizQuestion();
   } else {
     renderQuizResult();
   }
+}
+
+function getEnrichmentQuestions(chapterNumbers) {
+  const subject = activeSubject.title;
+  const stems = [
+    ["ما المهارة الأساسية المرتبطة بفهم مادة ${subject}؟", "ربط المفاهيم بالأمثلة والتطبيق", "تجنب قراءة الدرس", "الحفظ بدون فهم", "تجاهل التحقق"],
+    ["ما الخطوة الأولى عند مواجهة سؤال في ${subject}؟", "تحديد المطلوب والمعطيات", "كتابة الإجابة مباشرة", "تخمين القاعدة", "تجاوز الوحدات"],
+    ["كيف يتحقق الطالب من الإجابة؟", "مراجعة المعطيات والخطوات والنتيجة", "تكرار الخطأ", "تغيير المطلوب", "عدم المقارنة بالمعطيات"],
+    ["لماذا تُستخدم الأمثلة في الدراسة؟", "لتوضيح تطبيق المفهوم", "لإضاف كلمات بلا معنى", "لإلغاء القاعدة", "لتغيير المادة"],
+    ["ما فائدة تلخيص الفصل؟", "تنظيم الأفكار الرئيسة والمصطلحات", "حذف كل المعلومات", "نسخ النص دون فهم", "تجنب الأمثلة"],
+    ["كيف يعالج الخطأ المتكرر؟", "تحديد سبب الخطأ وإعادة حل مشابه", "تكرار الخطأ", "تجاوز التصحيح", "حذف السؤال"],
+    ["ما المطلوب في مراجعة مادة ${subject}؟", "ربط التعريف بالدليل والتطبيق", "قراءة العناوين فقط", "الحفظ بلا شرح", "تجنب التمارين"],
+    ["عند وجود أكثر من فكرة، كيف تُنظم؟", "تصنيفها إلى روابط ومقارنات", "خلطها بلا ترتيب", "حذف الفكرة الرئيسة", "تخمين العلاقة"],
+    ["ما نوع السؤال الذي يقيس الفهم؟", "الشرح والتطبيق والتعليل", "الحفظ المنفصل فقط", "اختيار عشوائي", "تكرار العنوان"],
+    ["قبل تسليم الإجابة، ماذا تفحص؟", "المطلوب والوحدات والتعليل", "اللون فقط", "اسم الملف", "طول الخط"],
+    ["كيف تُوضح العلاقة بين مفهومين؟", "ذكر التشابه والاختلاف والدليل", "ذكر اسمين بلا شرح", "تخمين العلاقة", "تجنب المقارنة"],
+    ["ما دور المصطلحات في مادة ${subject}؟", "تحديد معاني الأدلة والأفكار بدقة", "إضافة كلمات عشوائية", "إخفاء المطلوب", "استبدال الفهم"],
+    ["كيف تبدأ دراسة فصل جديد؟", "تحديد أهدافه والمفاهيم الرئيسة", "تخطي العنوان", "حل الأسئلة بلا نص", "تجنب الأمثلة"],
+    ["ما الخطوة التي تحسن الاستيعاب؟", "حل تمرين وشرح سبب النتيجة", "قراءة النص مرة بسرعة", "تغيير الموضوع", "تجاهل الأخطاء"],
+    ["متى يكون المقارنة مفيدة؟", "عند وجود تشابه أو اختلاف بين أفكار", "دائماً بلا دلالة", "بدون معطيات", "عند تخمين الإجابة"],
+    ["ما قيمة مراجعة الأخطاء؟", "معرفة السبب ومنع تكراره", "إخفاء النتيجة", "تجاهل التصحيح", "تغيير الدرس"],
+    ["كيف تطبق قانوناً أو قاعدة؟", "فحص شروطه والمعطيات والوحدات", "تطبيقه دون شروط", "تخمين النتيجة", "حذف المعطيات"],
+    ["ما معنى الدليل في الإجابة؟", "مرجع يوضح صحة الاستنتاج", "حدس شخصي بلا ربط", "اسم غير مرتبط", "نتيجة بلا خطوة"],
+    ["كيف تقسم سؤالاً مركباً؟", "إلى مطلوب ومعطيات وخطوات مترابطة", "إلى أجزاء عشوائية", "إلى نتيجة بلا أساس", "إلى تخمينات"],
+    ["ما الذي يساعد على استرجاع المعلومات؟", "المراجعة المتدرجة والتطبيق", "التكرار بلا فهم", "تجاوز المادة", "تغيير المنهج"],
+    ["لماذا نكتب الوحدات في الحل؟", "لتوضيح معنى النتيجة ومعقوليتها", "لإطالة الإجابة", "لتغيير المطلوب", "لعدم التحقق"],
+    ["ما أفضل تخطيط للمراجعة؟", "الأهداف ثم المفاهيم ثم الأمثلة ثم التقييم", "البدء بالإجابة ثم التخمين", "تخطي المفاهيم", "قراءة اسم الفصل فقط"],
+    ["كيف تنظم نقاط الدرس؟", "في جدول أو مخطط علاقات", "في قائمة بلا معنى", "بنتائج عشوائية", "دون تصنيف"],
+    ["ماذا تفعل عند عدم وضوح المصطلح؟", "تراجعه في نص الدرس ومثله", "تستبدله بكلمة عشوائية", "تتجاهل السؤال", "تخمن معنىً خاطئاً"],
+    ["ما وظيفة المثال في التعلم؟", "ربط التعريف بموقف أو تطبيق عملي", "إخفاء المفهوم", "استبدال النص", "تغيير النتيجة"],
+    ["كيف تقارن بين نتيجتين؟", "بالمعايير والمعطيات والعلة", "بالتخمين فقط", "بحذف الأرقام", "من دون دليل"],
+    ["ما علامة الإجابة المقنعة؟", "خطوات واضحة ونتيجة مبررة", "عبارة طويلة بلا معنى", "نتيجة بلا طريقة", "تخمين بلا شرح"],
+    ["كيف تسجل نقطة تحتاج مراجعة؟", "تحدد الخطأ والقاعدة وتصنفها", "تتركها بلا تصحيح", "تحذف الصفحة", "تكرار الخطأ"],
+    ["ما قيمة اختبار الفهم؟", "معرفة المهارات التي تحتاج مراجعة", "تغيير المنهج", "اختيار الإجابات عشوائياً", "إلغاء الدرس"],
+    ["كيف ترتبط المهارة بالمفهوم؟", "بتطبيق المفهوم في موقف مناسب", "باسم المادة فقط", "بعلاقة عشوائية", "دون مثال"],
+    ["ما مخرج المراجعة الجيدة؟", "فهم واضح وقدرة على تطبيقه", "حفظ بلا انتقال", "تخمين متكرر", "تجاهل الأخطاء"],
+    ["ما الخطوة بعد الحل؟", "التحقق من معقولية النتيجة ودقتها", "تغيير المعطيات", "حذف الوحدات", "تخطي التحقق"],
+    ["كيف تختار الإجابة في سؤال موضوعي؟", "من خلال دليل ومطابقة للمفهوم", "باللون أو الموقع", "بالتخمين", "بتجاهل البدائل"],
+    ["ما دور التمارين؟", "ترسيخ الفهم واكتشاف نقاط ضعف", "إضاعة الوقت بلا مراجعة", "استبدال الدرس", "تجميل الصفحة"],
+    ["كيف تحافظ على التقدم؟", "مراجعة منتظمة وحل تدريجي", "دراسة عشوائية واحدة", "تأجيل الأخطاء", "تجاوز التعلم"],
+    ["ما الخطوة النهائية في الدراسة؟", "إعادة الفهم وتطبيقه في سؤال جديد", "قراءة العنوان فقط", "تجاهل المراجعة", "تغيير المادة"]
+  ];
+  const bank = [];
+  chapterNumbers.forEach((chapter) => {
+    stems.forEach((template, index) => {
+      const prompt = `الفصل ${chapter} — ${template[0].replace(/\$\{subject\}/g, subject)}`;
+      bank.push({
+        id: `enrichment|${subject}|${chapter}|${index}`,
+        chapterNumber: String(chapter),
+        prompt,
+        options: template.slice(1),
+        correctIndex: 0,
+        reference: `بنك إثرائي — الفصل ${chapter} — مادة ${subject}`,
+        enrichment: true
+      });
+    });
+  });
+  return bank;
 }
 
 function getQuizRating(score) {
@@ -870,6 +1065,7 @@ function renderQuizResult() {
   const score = Math.round(correctCount * pointsPerQuestion);
   const rating = getQuizRating(score);
   quizInProgress = false;
+  localStorage.removeItem(quizSessionStorageKey);
   document.querySelector("#dialogClose").disabled = false;
   document.querySelectorAll(".subject-tab").forEach((tab) => tab.removeAttribute("aria-disabled"));
   const chapterLabel = selectedQuizChapters.includes("all")
@@ -916,6 +1112,7 @@ function renderQuizResult() {
 function openSubject(index) {
   activeSubject = subjects[index];
   selectedQuizChapters = ["all"];
+  saveAppState({ activeSubject: activeSubject.title });
   recordSubjectReview(activeSubject.title);
   dialogTitle.textContent = activeSubject.title;
   dialogCategory.textContent = `${gradeLabel()} • ${activeSubject.category}`;
@@ -927,8 +1124,14 @@ function openSubject(index) {
   subjectDialog.showModal();
 }
 
-stageSelect.addEventListener("change", updateGrades);
-gradeSelect.addEventListener("change", renderShelf);
+stageSelect.addEventListener("change", () => {
+  updateGrades();
+  saveAcademicContext();
+});
+gradeSelect.addEventListener("change", () => {
+  renderShelf();
+  saveAcademicContext();
+});
 branchSelect.addEventListener("change", () => {
   if (stageSelect.value.startsWith("إعدادية")) {
     stageSelect.value = `إعدادية ${branchSelect.value}`;
@@ -936,6 +1139,7 @@ branchSelect.addEventListener("change", () => {
   } else {
     renderShelf();
   }
+  saveAcademicContext();
 });
 searchInput.addEventListener("input", renderShelf);
 
@@ -952,6 +1156,7 @@ document.querySelector("#subjectTabs").addEventListener("click", (event) => {
     return;
   }
   activeTab = tab.dataset.tab;
+  saveAcademicContext();
   document.querySelectorAll(".subject-tab").forEach((item) => item.classList.toggle("active", item === tab));
   renderTab();
 });
@@ -1048,12 +1253,14 @@ function renderDailyVerse() {
 document.querySelector("#bottomHome").addEventListener("click", () => {
   document.querySelector("#bottomHome").classList.add("active");
   document.querySelector("#bottomQuiz").classList.remove("active");
+  saveAppState({ activeView: "home" });
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 document.querySelector("#bottomQuiz").addEventListener("click", () => {
   document.querySelector("#bottomQuiz").classList.add("active");
   document.querySelector("#bottomHome").classList.remove("active");
+  saveAppState({ activeView: "quiz" });
   if (!activeSubject) {
     document.querySelector("#resources").scrollIntoView({ behavior: "smooth" });
     window.alert("اختر مادة لفتح منصة الاختبارات الخاصة بنص الكتاب.");
@@ -1068,4 +1275,4 @@ document.querySelector("#bottomQuiz").addEventListener("click", () => {
 setReadingMode(localStorage.getItem("library-reading-mode") || "normal");
 renderDailyVerse();
 renderProgress();
-updateGrades();
+restoreAcademicContext();
